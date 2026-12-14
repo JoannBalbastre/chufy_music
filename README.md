@@ -18,49 +18,51 @@
 
 Cada módulo tiene un responsable y lo revisa otro integrante distinto antes de integrarlo en la rama principal.
 
-### Joan Balbastre: lista doblemente enlazada
-**Archivo:** `estructuras.py` (clases `Nodo` y `ListaDoble`) · **Revisa:** el trabajo de Víctor
+### Joan Balbastre: estructuras enlazadas
+**Archivos:** `estructuras.py` (`Nodo`, `ListaDoble`, `Pila`, `Cola`), `pruebas/test_estructuras.py` · **Revisa:** el trabajo de Carlos
 
-- Estructura base de la lista: `primero`, `ultimo` y contador `n`, sin nodo cabecera ni lista circular.
-- `es_vacia`, `__len__`, `insertar_final`, `insertar_despues` (lista vacía, tras el último y en medio), `insertar_en`, `eliminar` (nodo único, primero, último y en medio), `buscar` (E1) e `indice`.
-- Cumplir los costes exigidos: `insertar_final`, `insertar_despues`, `eliminar` y `__len__` en O(1).
+- `ListaDoble`: `primero`, `ultimo` y contador `n`, sin nodo cabecera ni lista circular; `es_vacia`, `__len__`, `insertar_final`, `insertar_despues` (lista vacía, tras el último y en medio), `insertar_en`, `eliminar` (nodo único, primero, último y en medio), `buscar` (E1) e `indice`.
+- `Pila` enlazada simple con referencia a la cima y `Cola` enlazada simple con `frente` y `final`, con `IndexError` si están vacías.
+- Costes exigidos: `insertar_final`, `insertar_despues`, `eliminar`, `__len__`, apilar/desapilar y encolar/desencolar en O(1).
 - Al eliminar un nodo, dejar sus referencias `ant` y `sig` a `None`.
-- Pruebas: `pruebas/test_estructuras.py` con todos los casos borde de la lista.
+- Pruebas: todos los casos borde de la lista, la pila y la cola.
 - Informe: cambios respecto al diseño del B3 y pregunta G3 (lista simplemente enlazada).
 
-### Carlos Polo: pila, cola y reproductor
-**Archivos:** `estructuras.py` (clases `Pila` y `Cola`), `reproductor.py`, `main.py` · **Revisa:** el trabajo de Joan
+### Carlos Polo: reproductor
+**Archivo:** `reproductor.py` · **Revisa:** el trabajo de Joan
 
-- `Pila` enlazada simple con referencia a la cima, y `Cola` enlazada simple con `frente` y `final`, ambas con operaciones O(1) e `IndexError` si están vacías.
 - Clase `Reproductor`: estado (catálogo, lista, actual, historial, deshacer y peticiones) y los 15 comandos con sus mensajes exactos.
-- Reglas del reproductor (C.1): canción actual, cuándo suena, eliminar y deshacer con posición, historial sin modificar la pila, canciones repetidas.
-- Control de errores: ids inexistentes, lista vacía y comandos desconocidos, sin que el programa termine nunca con una excepción.
-- `main.py`: lectura de argumentos y del fichero de comandos.
-- Pruebas: casos de `Pila` y `Cola` en `test_estructuras.py`, y ejecución del plan de pruebas funcional (13 casos).
-- Informe: resultado de las pruebas y limitaciones conocidas.
+- Reglas del reproductor (C.1): canción actual, cuándo suena, eliminar y deshacer con posición, historial sin modificar la pila, canciones repetidas, conservación de la actual tras ordenar o invertir.
+- Control de errores: ids inexistentes, lista vacía, argumentos incorrectos y comandos desconocidos, sin que el programa termine nunca con una excepción.
+- Informe: limitaciones conocidas del programa.
 
-### Víctor Díez: recursividad y ordenación de la lista
-**Archivo:** `estructuras.py` (métodos de `ListaDoble`) · **Revisa:** el trabajo de Carlos
+### Víctor Díez: recursividad, ordenación de la lista y pruebas funcionales
+**Archivos:** `estructuras.py` (métodos de `ListaDoble`), `main.py`, `pruebas/test_algoritmos.py` · **Revisa:** el trabajo de Alejandro
 
 - D1 `duracion_total_rec` y su versión iterativa `duracion_total_iter`.
 - D2 `canciones_de`: ids de un artista en el orden de la lista.
 - D3 `invertir`: intercambio recursivo de `ant` y `sig` sin crear nodos.
 - F2 `ordenar_insercion`: inserción reenlazando nodos, estable.
 - F3 / D5 `ordenar_merge`: mitad con punteros lento/rápido, llamadas recursivas, mezcla iterativa estable y reconstrucción de `ant` y `ultimo`.
-- Garantizar que la canción actual se conserva tras ordenar o invertir.
-- Pruebas: estabilidad y ordenación de la lista en `test_algoritmos.py`.
-- Informe: preguntas de las Partes D (límite de recursión) y F (estabilidad).
+- `main.py`: lectura de argumentos, carga del catálogo y ejecución del fichero de comandos.
+- Pruebas: estabilidad y ordenación de la lista, y ejecución del plan de pruebas funcional (13 casos) contra las salidas esperadas.
+- Informe: preguntas de las Partes D (límite de recursión) y F (estabilidad), y resultado de las pruebas.
 
 ### Alejandro Castro: catálogo, búsquedas y eficiencia
-**Archivos:** `cancion.py`, `algoritmos.py`, `eficiencia/experimentos.py` · **Revisa:** el trabajo de Víctor
+**Archivos:** `cancion.py`, `algoritmos.py`, `eficiencia/experimentos.py`, `pruebas/test_algoritmos.py` · **Revisa:** el trabajo de Víctor
 
 - Clase `Cancion` y su representación como texto (`m:ss` o `h:mm:ss`).
 - Carga del catálogo desde CSV en UTF-8.
 - F1 `ordenar_insercion_array`: ordenación del catálogo por id.
 - E2 `busqueda_binaria_iter`, D4 `busqueda_binaria_rec` y E3 `busqueda_secuencial`.
-- Pruebas: búsquedas y ordenación del catálogo en `test_algoritmos.py`.
+- Pruebas: búsquedas y ordenación del catálogo.
 - Estudio experimental (G2): los cuatro experimentos, con gráficas en `eficiencia/graficas/` y tablas.
 - Informe: tabla de costes revisada (G1), resultados y discusión de G2, y pregunta de la Parte E.
+
+### Trabajo común
+- Diseño previo (B3) entre los cuatro.
+- Integración de los módulos y revisión cruzada.
+- Montaje final del informe y del ZIP de entrega.
 
 ### Trabajo común
 - Diseño previo (B3) entre los cuatro.
