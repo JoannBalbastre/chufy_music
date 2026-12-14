@@ -1,4 +1,3 @@
-
 <h1 align="center">ListaSonora</h1>
 
 <p align="center">
@@ -58,11 +57,6 @@ Cada módulo tiene un responsable y lo revisa otro integrante distinto antes de 
 - Pruebas: búsquedas y ordenación del catálogo.
 - Estudio experimental (G2): los cuatro experimentos, con gráficas en `eficiencia/graficas/` y tablas.
 - Informe: tabla de costes revisada (G1), resultados y discusión de G2, y pregunta de la Parte E.
-
-### Trabajo común
-- Diseño previo (B3) entre los cuatro.
-- Integración de los módulos y revisión cruzada.
-- Montaje final del informe y del ZIP de entrega.
 
 ### Trabajo común
 - Diseño previo (B3) entre los cuatro.
@@ -161,8 +155,6 @@ Lista (2 canciones):
 ├── eficiencia/
 │   ├── experimentos.py      Estudio experimental (G2)
 │   └── graficas/            Gráficas generadas
-├── docs/
-│   └── logo.png
 └── informe.pdf              Informe del B4
 ```
 
