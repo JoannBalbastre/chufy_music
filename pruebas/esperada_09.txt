@@ -1,0 +1,30 @@
+> PROCESAR
+Procesadas 0 peticiones
+> PEDIR C003
+Petición registrada: C003 (en cola: 1)
+> PEDIR C008
+Petición registrada: C008 (en cola: 2)
+> PEDIR C003
+Petición registrada: C003 (en cola: 3)
+> PROCESAR
+Procesadas 3 peticiones
+> MOSTRAR
+Lista (3 canciones):
+* 1. C003 Norte y sur - Kilómetro Sur (3:47)
+  2. C008 Papel mojado - Kilómetro Sur (3:00)
+  3. C003 Norte y sur - Kilómetro Sur (3:47)
+> PEDIR C001
+Petición registrada: C001 (en cola: 1)
+> AGREGAR C002
+Añadida: C002 Luz de marzo - Los Faros (3:32)
+> PROCESAR
+Procesadas 1 peticiones
+> MOSTRAR
+Lista (5 canciones):
+* 1. C003 Norte y sur - Kilómetro Sur (3:47)
+  2. C008 Papel mojado - Kilómetro Sur (3:00)
+  3. C003 Norte y sur - Kilómetro Sur (3:47)
+  4. C002 Luz de marzo - Los Faros (3:32)
+  5. C001 Faros al norte - Los Faros (4:23)
+> HISTORIAL 3
+Historial (últimas 0): (vacío)

@@ -1,0 +1,46 @@
+> AGREGAR D01
+Añadida: D01 Alba - Zeta (3:20)
+> AGREGAR D02
+Añadida: D02 Brisa - Alfa (3:00)
+> AGREGAR D03
+Añadida: D03 Cima - Zeta (3:00)
+> AGREGAR D04
+Añadida: D04 Duna - Alfa (3:20)
+> AGREGAR D05
+Añadida: D05 Eco - Beta (3:00)
+> AGREGAR D06
+Añadida: D06 Faro - Beta (3:20)
+> SIGUIENTE
+Sonando: D02 Brisa - Alfa (3:00)
+> SIGUIENTE
+Sonando: D03 Cima - Zeta (3:00)
+> ORDENAR duracion INSERCION
+Lista ordenada por duracion (INSERCION)
+> MOSTRAR
+Lista (6 canciones):
+  1. D02 Brisa - Alfa (3:00)
+* 2. D03 Cima - Zeta (3:00)
+  3. D05 Eco - Beta (3:00)
+  4. D01 Alba - Zeta (3:20)
+  5. D04 Duna - Alfa (3:20)
+  6. D06 Faro - Beta (3:20)
+> ORDENAR artista MERGE
+Lista ordenada por artista (MERGE)
+> MOSTRAR
+Lista (6 canciones):
+  1. D02 Brisa - Alfa (3:00)
+  2. D04 Duna - Alfa (3:20)
+  3. D05 Eco - Beta (3:00)
+  4. D06 Faro - Beta (3:20)
+* 5. D03 Cima - Zeta (3:00)
+  6. D01 Alba - Zeta (3:20)
+> ORDENAR titulo MERGE
+Lista ordenada por titulo (MERGE)
+> MOSTRAR
+Lista (6 canciones):
+  1. D01 Alba - Zeta (3:20)
+  2. D02 Brisa - Alfa (3:00)
+* 3. D03 Cima - Zeta (3:00)
+  4. D04 Duna - Alfa (3:20)
+  5. D05 Eco - Beta (3:00)
+  6. D06 Faro - Beta (3:20)

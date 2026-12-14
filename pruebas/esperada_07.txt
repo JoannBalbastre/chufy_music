@@ -1,0 +1,32 @@
+> AGREGAR C001
+Añadida: C001 Faros al norte - Los Faros (4:23)
+> AGREGAR C002
+Añadida: C002 Luz de marzo - Los Faros (3:32)
+> AGREGAR C003
+Añadida: C003 Norte y sur - Kilómetro Sur (3:47)
+> AGREGAR C004
+Añadida: C004 Ciudad dormida - Marta Solé (3:51)
+> IR_A C003
+Sonando: C003 Norte y sur - Kilómetro Sur (3:47)
+> ELIMINAR
+Eliminada: C003 Norte y sur - Kilómetro Sur (3:47)
+Sonando: C004 Ciudad dormida - Marta Solé (3:51)
+> ELIMINAR
+Eliminada: C004 Ciudad dormida - Marta Solé (3:51)
+Sonando: C002 Luz de marzo - Los Faros (3:32)
+> MOSTRAR
+Lista (2 canciones):
+  1. C001 Faros al norte - Los Faros (4:23)
+* 2. C002 Luz de marzo - Los Faros (3:32)
+> DESHACER
+Restaurada: C004 Ciudad dormida - Marta Solé (3:51) en posición 3
+> DESHACER
+Restaurada: C003 Norte y sur - Kilómetro Sur (3:47) en posición 3
+> MOSTRAR
+Lista (4 canciones):
+  1. C001 Faros al norte - Los Faros (4:23)
+* 2. C002 Luz de marzo - Los Faros (3:32)
+  3. C003 Norte y sur - Kilómetro Sur (3:47)
+  4. C004 Ciudad dormida - Marta Solé (3:51)
+> HISTORIAL 10
+Historial (últimas 3): C002, C004, C003

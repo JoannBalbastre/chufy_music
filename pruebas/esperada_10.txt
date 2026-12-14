@@ -1,0 +1,22 @@
+> AGREGAR C001
+Añadida: C001 Faros al norte - Los Faros (4:23)
+> AGREGAR C002
+Añadida: C002 Luz de marzo - Los Faros (3:32)
+> ANTERIOR
+Inicio de la lista. Sigue sonando: C001 Faros al norte - Los Faros (4:23)
+> SIGUIENTE
+Sonando: C002 Luz de marzo - Los Faros (3:32)
+> SIGUIENTE
+Fin de la lista. Sigue sonando: C002 Luz de marzo - Los Faros (3:32)
+> ANTERIOR
+Sonando: C001 Faros al norte - Los Faros (4:23)
+> ANTERIOR
+Inicio de la lista. Sigue sonando: C001 Faros al norte - Los Faros (4:23)
+> HISTORIAL 10
+Historial (últimas 2): C001, C002
+> HISTORIAL 1
+Historial (últimas 1): C001
+> HISTORIAL 1
+Historial (últimas 1): C001
+> HISTORIAL 0
+Historial (últimas 0): (vacío)

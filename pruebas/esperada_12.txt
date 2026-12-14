@@ -1,0 +1,33 @@
+> INVERTIR
+Lista invertida
+> AGREGAR C003
+Añadida: C003 Norte y sur - Kilómetro Sur (3:47)
+> INVERTIR
+Lista invertida
+> MOSTRAR
+Lista (1 canciones):
+* 1. C003 Norte y sur - Kilómetro Sur (3:47)
+> AGREGAR C001
+Añadida: C001 Faros al norte - Los Faros (4:23)
+> AGREGAR C008
+Añadida: C008 Papel mojado - Kilómetro Sur (3:00)
+> SIGUIENTE
+Sonando: C001 Faros al norte - Los Faros (4:23)
+> INVERTIR
+Lista invertida
+> MOSTRAR
+Lista (3 canciones):
+  1. C008 Papel mojado - Kilómetro Sur (3:00)
+* 2. C001 Faros al norte - Los Faros (4:23)
+  3. C003 Norte y sur - Kilómetro Sur (3:47)
+> SIGUIENTE
+Sonando: C003 Norte y sur - Kilómetro Sur (3:47)
+> ANTERIOR
+Sonando: C001 Faros al norte - Los Faros (4:23)
+> ORDENAR titulo INSERCION
+Lista ordenada por titulo (INSERCION)
+> MOSTRAR
+Lista (3 canciones):
+* 1. C001 Faros al norte - Los Faros (4:23)
+  2. C003 Norte y sur - Kilómetro Sur (3:47)
+  3. C008 Papel mojado - Kilómetro Sur (3:00)

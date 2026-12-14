@@ -1,0 +1,31 @@
+> INSERTAR C005
+Insertada tras la actual: C005 Kilómetro cero - Nube Alta (3:18)
+> MOSTRAR
+Lista (1 canciones):
+* 1. C005 Kilómetro cero - Nube Alta (3:18)
+> INSERTAR C006
+Insertada tras la actual: C006 Última estación - Nube Alta (5:05)
+> SIGUIENTE
+Sonando: C006 Última estación - Nube Alta (5:05)
+> INSERTAR C007
+Insertada tras la actual: C007 Río de invierno - Marta Solé (4:05)
+> ANTERIOR
+Sonando: C005 Kilómetro cero - Nube Alta (3:18)
+> INSERTAR C005
+Insertada tras la actual: C005 Kilómetro cero - Nube Alta (3:18)
+> MOSTRAR
+Lista (4 canciones):
+* 1. C005 Kilómetro cero - Nube Alta (3:18)
+  2. C005 Kilómetro cero - Nube Alta (3:18)
+  3. C006 Última estación - Nube Alta (5:05)
+  4. C007 Río de invierno - Marta Solé (4:05)
+> IR_A C005
+Sonando: C005 Kilómetro cero - Nube Alta (3:18)
+> IR_A C008
+C008 no está en la lista
+> MOSTRAR
+Lista (4 canciones):
+* 1. C005 Kilómetro cero - Nube Alta (3:18)
+  2. C005 Kilómetro cero - Nube Alta (3:18)
+  3. C006 Última estación - Nube Alta (5:05)
+  4. C007 Río de invierno - Marta Solé (4:05)

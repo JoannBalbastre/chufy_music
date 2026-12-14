@@ -1,0 +1,21 @@
+> AGREGAR C001
+Añadida: C001 Faros al norte - Los Faros (4:23)
+> MOSTRAR
+Lista (1 canciones):
+* 1. C001 Faros al norte - Los Faros (4:23)
+> HISTORIAL 5
+Historial (últimas 0): (vacío)
+> ELIMINAR
+Eliminada: C001 Faros al norte - Los Faros (4:23)
+Lista vacía
+> MOSTRAR
+(lista vacía)
+> DESHACER
+Restaurada: C001 Faros al norte - Los Faros (4:23) en posición 1
+> MOSTRAR
+Lista (1 canciones):
+* 1. C001 Faros al norte - Los Faros (4:23)
+> DESHACER
+Nada que deshacer
+> HISTORIAL 5
+Historial (últimas 0): (vacío)
