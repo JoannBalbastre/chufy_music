@@ -46,6 +46,17 @@ B = cancion("C2", "Alba", "Beta", 100)
 C = cancion("C3", "Cima", "Alfa", 100)
 D = cancion("C4", "Duna", "Beta", 300)
 
+class TestRecursividad(unittest.TestCase):
+
+    def test_duracion_rec_e_iter_coinciden(self):
+        lista, _ = lista_con(A, B, C, D)
+        self.assertEqual(lista.duracion_total_rec(), 700)
+        self.assertEqual(lista.duracion_total_iter(), 700)
+
+    def test_duracion_lista_vacia(self):
+        lista = ListaDoble()
+        self.assertEqual(lista.duracion_total_rec(), 0)
+        self.assertEqual(lista.duracion_total_iter(), 0)
 
 # --- Alejandro: búsquedas y ordenación del catálogo ---
 
