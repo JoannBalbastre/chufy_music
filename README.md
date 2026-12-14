@@ -1,6 +1,3 @@
-<p align="center">
-  <img src="docs/logo.png" alt="Chufy Music" width="180">
-</p>
 
 <h1 align="center">ListaSonora</h1>
 
