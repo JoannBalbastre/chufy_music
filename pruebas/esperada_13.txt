@@ -1,0 +1,24 @@
+> AGREGAR D07
+Añadida: D07 Larga noche - Alfa (50:00)
+> AGREGAR D02
+Añadida: D02 Brisa - Alfa (3:00)
+> AGREGAR D07
+Añadida: D07 Larga noche - Alfa (50:00)
+> AGREGAR D05
+Añadida: D05 Eco - Beta (3:00)
+> DURACION
+Duración total: 1:46:00 (4 canciones)
+> BUSCAR_ARTISTA Alfa
+Canciones de Alfa: D07, D02, D07
+> BUSCAR_ARTISTA alfa
+Ninguna canción de alfa
+> BUSCAR_ARTISTA Beta
+Canciones de Beta: D05
+> IR_A D07
+Sonando: D07 Larga noche - Alfa (50:00)
+> SIGUIENTE
+Sonando: D02 Brisa - Alfa (3:00)
+> IR_A D07
+Sonando: D07 Larga noche - Alfa (50:00)
+> HISTORIAL 3
+Historial (últimas 3): D07, D02, D07

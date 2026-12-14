@@ -1,0 +1,20 @@
+> AGREGAR C099
+Error: C099 no existe en el catálogo
+> INSERTAR X1
+Error: X1 no existe en el catálogo
+> PEDIR C000
+Error: C000 no existe en el catálogo
+> BAILAR
+Comando desconocido: BAILAR
+> AGREGAR
+Error: falta el argumento
+> ORDENAR precio MERGE
+Error: parámetros de ORDENAR no válidos
+> ORDENAR titulo QUICK
+Error: parámetros de ORDENAR no válidos
+> HISTORIAL abc
+Error: argumento no válido
+> agregar C001
+Comando desconocido: agregar
+> MOSTRAR
+(lista vacía)

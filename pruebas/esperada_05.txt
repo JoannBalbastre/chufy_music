@@ -1,0 +1,20 @@
+> AGREGAR C001
+Añadida: C001 Faros al norte - Los Faros (4:23)
+> AGREGAR C002
+Añadida: C002 Luz de marzo - Los Faros (3:32)
+> AGREGAR C003
+Añadida: C003 Norte y sur - Kilómetro Sur (3:47)
+> ELIMINAR
+Eliminada: C001 Faros al norte - Los Faros (4:23)
+Sonando: C002 Luz de marzo - Los Faros (3:32)
+> MOSTRAR
+Lista (2 canciones):
+* 1. C002 Luz de marzo - Los Faros (3:32)
+  2. C003 Norte y sur - Kilómetro Sur (3:47)
+> DESHACER
+Restaurada: C001 Faros al norte - Los Faros (4:23) en posición 1
+> MOSTRAR
+Lista (3 canciones):
+  1. C001 Faros al norte - Los Faros (4:23)
+* 2. C002 Luz de marzo - Los Faros (3:32)
+  3. C003 Norte y sur - Kilómetro Sur (3:47)
