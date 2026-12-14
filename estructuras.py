@@ -67,5 +67,18 @@ class ListaDoble:
             resultado.append(nodo.dato.id)
         self._canciones_desde(nodo.sig, artista, resultado)
 
+# D3: invertir
+    def invertir(self):
+        """Invierte la lista intercambiando ant y sig en cada nodo, sin crear nodos (D3)."""
+        self._invertir_desde(self.primero)
+        self.primero, self.ultimo = self.ultimo, self.primero
+
+    def _invertir_desde(self, nodo):
+        # Caso base: fin de la lista.
+        if nodo is None:
+            return
+        siguiente = nodo.sig  # guardarlo antes de intercambiar
+        nodo.ant, nodo.sig = nodo.sig, nodo.ant
+        self._invertir_desde(siguiente)
 
 # --- Joan: Pila y Cola ---
