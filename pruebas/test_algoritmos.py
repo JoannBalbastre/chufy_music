@@ -90,7 +90,24 @@ class TestRecursividad(unittest.TestCase):
         self.assertIs(lista.primero, nodos[0])
         self.assertIs(lista.ultimo, nodos[0])
 
+class TestOrdenacionLista(unittest.TestCase):
 
+    def comprobar(self, metodo):
+        """Ordena por duración con el método dado y comprueba enlaces y estabilidad."""
+        lista, nodos = lista_con(A, B, C, D)
+        getattr(lista, metodo)(lambda c: c.duracion)
+        # B y C duran lo mismo: B estaba antes, así que debe seguir antes (estable).
+        self.assertEqual(ids(lista), ["C2", "C3", "C1", "C4"])
+        self.assertEqual(ids_hacia_atras(lista), ["C4", "C1", "C3", "C2"])
+        self.assertIsNone(lista.primero.ant)
+        self.assertIsNone(lista.ultimo.sig)
+        self.assertEqual(len(lista), 4)
+
+    def test_insercion_ordena_y_es_estable(self):
+        self.comprobar("ordenar_insercion")
+
+    def test_merge_ordena_y_es_estable(self):
+        self.comprobar("ordenar_merge")
 
 
 
