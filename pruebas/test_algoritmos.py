@@ -118,7 +118,7 @@ class TestOrdenacionLista(unittest.TestCase):
             self.assertEqual(ids(lista), ["C3", "C1", "C2", "C4"], metodo)
 
 
-        def test_ordenar_conserva_la_actual(self):
+    def test_ordenar_conserva_la_actual(self):
         for metodo in ("ordenar_insercion", "ordenar_merge"):
             lista, nodos = lista_con(A, B, C, D)
             actual = nodos[0]  # C1
