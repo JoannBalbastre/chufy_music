@@ -81,4 +81,56 @@ class ListaDoble:
         nodo.ant, nodo.sig = nodo.sig, nodo.ant
         self._invertir_desde(siguiente)
 
+    # F2: ordenación por inserción reenlazando nodos
+    def _desenganchar(self, nodo):
+        """Saca el nodo de la lista sin destruirlo ni cambiar n."""
+        if nodo.ant is not None:
+            nodo.ant.sig = nodo.sig
+        else:
+            self.primero = nodo.sig
+        if nodo.sig is not None:
+            nodo.sig.ant = nodo.ant
+        else:
+            self.ultimo = nodo.ant
+        nodo.ant = None
+        nodo.sig = None
+
+    def _enganchar_despues(self, p, nodo):
+        """Vuelve a meter un nodo existente detrás de p (al principio si p es None)."""
+        if p is None:
+            nodo.ant = None
+            nodo.sig = self.primero
+            if self.primero is not None:
+                self.primero.ant = nodo
+            else:
+                self.ultimo = nodo
+            self.primero = nodo
+        else:
+            nodo.ant = p
+            nodo.sig = p.sig
+            if p.sig is not None:
+                p.sig.ant = nodo
+            else:
+                self.ultimo = nodo
+            p.sig = nodo
+
+    def ordenar_insercion(self, clave):
+        """Ordenación por inserción sobre la lista, reenlazando nodos. Estable (F2)."""
+        if self.n < 2:
+            return
+        fin_ordenado = self.primero  # último nodo de la parte ya ordenada
+        actual = self.primero.sig
+        while actual is not None:
+            siguiente = actual.sig
+            if clave(fin_ordenado.dato) <= clave(actual.dato):
+                fin_ordenado = actual  # ya está en su sitio
+            else:
+                self._desenganchar(actual)
+                p = fin_ordenado.ant
+                # '>' estricto: un nodo no adelanta a otro con la misma clave -> ESTABLE
+                while p is not None and clave(p.dato) > clave(actual.dato):
+                    p = p.ant
+                self._enganchar_despues(p, actual)
+            actual = siguiente
+
 # --- Joan: Pila y Cola ---
