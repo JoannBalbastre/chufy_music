@@ -51,6 +51,21 @@ class ListaDoble:
             total += nodo.dato.duracion
             nodo = nodo.sig
         return total
+ # D2: canciones de un artista
+    def canciones_de(self, artista):
+        """Ids de las canciones de ese artista, en el orden de la lista (D2)."""
+        resultado = []
+        self._canciones_desde(self.primero, artista, resultado)
+        return resultado
+
+    def _canciones_desde(self, nodo, artista, resultado):
+        # Caso base: fin de la lista.
+        if nodo is None:
+            return
+        # Caso general: tratar este nodo y seguir con el resto (así salen en orden).
+        if nodo.dato.artista == artista:
+            resultado.append(nodo.dato.id)
+        self._canciones_desde(nodo.sig, artista, resultado)
 
 
 # --- Joan: Pila y Cola ---
