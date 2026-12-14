@@ -70,7 +70,25 @@ class TestRecursividad(unittest.TestCase):
         self.assertEqual(ListaDoble().canciones_de("Alfa"), [])
 
 
+    def test_invertir(self):
+        lista, nodos = lista_con(A, B, C)
+        lista.invertir()
+        self.assertEqual(ids(lista), ["C3", "C2", "C1"])
+        self.assertEqual(ids_hacia_atras(lista), ["C1", "C2", "C3"])
+        self.assertIs(lista.primero, nodos[2])  # no se crean nodos nuevos
+        self.assertIs(lista.ultimo, nodos[0])
+        self.assertIsNone(lista.primero.ant)
+        self.assertIsNone(lista.ultimo.sig)
 
+    def test_invertir_vacia_y_un_elemento(self):
+        vacia = ListaDoble()
+        vacia.invertir()
+        self.assertIsNone(vacia.primero)
+        self.assertIsNone(vacia.ultimo)
+        lista, nodos = lista_con(A)
+        lista.invertir()
+        self.assertIs(lista.primero, nodos[0])
+        self.assertIs(lista.ultimo, nodos[0])
 
 
 
