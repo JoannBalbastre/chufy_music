@@ -132,5 +132,56 @@ class ListaDoble:
                     p = p.ant
                 self._enganchar_despues(p, actual)
             actual = siguiente
+ # F3 / D5: mergesort sobre la lista
+    def ordenar_merge(self, clave):
+        """Mergesort recursivo sobre la lista con mezcla iterativa. Estable (F3, D5)."""
+        self.primero = self._mergesort(self.primero, clave)
+        # Durante el mergesort solo se usan los enlaces sig: reconstruir ant y ultimo.
+        anterior = None
+        nodo = self.primero
+        while nodo is not None:
+            nodo.ant = anterior
+            anterior = nodo
+            nodo = nodo.sig
+        self.ultimo = anterior
 
+    def _mergesort(self, cabeza, clave):
+        # Caso base: 0 o 1 nodos ya están ordenados.
+        if cabeza is None or cabeza.sig is None:
+            return cabeza
+        # Buscar la mitad con dos punteros (lento avanza 1, rápido avanza 2).
+        lento = cabeza
+        rapido = cabeza.sig
+        while rapido is not None and rapido.sig is not None:
+            lento = lento.sig
+            rapido = rapido.sig.sig
+        derecha = lento.sig
+        lento.sig = None  # partir la lista en dos
+        # Caso general: ordenar cada mitad y mezclarlas.
+        izquierda = self._mergesort(cabeza, clave)
+        derecha = self._mergesort(derecha, clave)
+        return self._mezclar(izquierda, derecha, clave)
+
+    def _mezclar(self, a, b, clave):
+        """Mezcla iterativa de dos listas ordenadas (enlazadas por sig)."""
+        cabeza = None
+        cola = None
+        while a is not None and b is not None:
+            # '<=' : ante empate se coge primero el de la izquierda -> ESTABLE
+            if clave(a.dato) <= clave(b.dato):
+                tomado = a
+                a = a.sig
+            else:
+                tomado = b
+                b = b.sig
+            if cola is None:
+                cabeza = tomado
+            else:
+                cola.sig = tomado
+            cola = tomado
+        resto = a if a is not None else b
+        if cola is None:
+            return resto
+        cola.sig = resto
+        return cabeza
 # --- Joan: Pila y Cola ---
