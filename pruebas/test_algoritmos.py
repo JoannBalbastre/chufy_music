@@ -109,7 +109,15 @@ class TestOrdenacionLista(unittest.TestCase):
     def test_merge_ordena_y_es_estable(self):
         self.comprobar("ordenar_merge")
 
+    def test_estabilidad_duracion_luego_artista(self):
+        """Ordenar por duración y después por artista deja cada artista ordenado por duración."""
+        for metodo in ("ordenar_insercion", "ordenar_merge"):
+            lista, _ = lista_con(D, A, B, C)
+            getattr(lista, metodo)(lambda c: c.duracion)
+            getattr(lista, metodo)(lambda c: c.artista)
+            self.assertEqual(ids(lista), ["C3", "C1", "C2", "C4"], metodo)
 
+            
 
 # --- Alejandro: búsquedas y ordenación del catálogo ---
 
