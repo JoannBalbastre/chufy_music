@@ -58,6 +58,24 @@ class TestRecursividad(unittest.TestCase):
         self.assertEqual(lista.duracion_total_rec(), 0)
         self.assertEqual(lista.duracion_total_iter(), 0)
 
+
+    def test_canciones_de_en_orden(self):
+        lista, _ = lista_con(A, B, C, D)
+        self.assertEqual(lista.canciones_de("Alfa"), ["C1", "C3"])
+        self.assertEqual(lista.canciones_de("Beta"), ["C2", "C4"])
+
+    def test_canciones_de_artista_inexistente(self):
+        lista, _ = lista_con(A, B)
+        self.assertEqual(lista.canciones_de("Nadie"), [])
+        self.assertEqual(ListaDoble().canciones_de("Alfa"), [])
+
+
+
+
+
+
+
+
 # --- Alejandro: búsquedas y ordenación del catálogo ---
 
 
