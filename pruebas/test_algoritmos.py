@@ -117,7 +117,36 @@ class TestOrdenacionLista(unittest.TestCase):
             getattr(lista, metodo)(lambda c: c.artista)
             self.assertEqual(ids(lista), ["C3", "C1", "C2", "C4"], metodo)
 
-            
+
+        def test_ordenar_conserva_la_actual(self):
+        for metodo in ("ordenar_insercion", "ordenar_merge"):
+            lista, nodos = lista_con(A, B, C, D)
+            actual = nodos[0]  # C1
+            getattr(lista, metodo)(lambda c: c.titulo)
+            self.assertIs(actual.dato, A, metodo)  # el nodo sigue teniendo su canción
+            self.assertIn(actual, [lista.primero, lista.primero.sig,
+                                   lista.ultimo.ant, lista.ultimo])
+
+    def test_ordenar_vacia_y_un_elemento(self):
+        for metodo in ("ordenar_insercion", "ordenar_merge"):
+            vacia = ListaDoble()
+            getattr(vacia, metodo)(lambda c: c.duracion)
+            self.assertIsNone(vacia.primero)
+            lista, nodos = lista_con(A)
+            getattr(lista, metodo)(lambda c: c.duracion)
+            self.assertIs(lista.primero, nodos[0])
+            self.assertIs(lista.ultimo, nodos[0])
+
+    def test_ordenar_ya_ordenada_e_inversa(self):
+        for metodo in ("ordenar_insercion", "ordenar_merge"):
+            lista, _ = lista_con(B, A, D)  # 100, 200, 300
+            getattr(lista, metodo)(lambda c: c.duracion)
+            self.assertEqual(ids(lista), ["C2", "C1", "C4"], metodo)
+            lista, _ = lista_con(D, A, B)  # 300, 200, 100
+            getattr(lista, metodo)(lambda c: c.duracion)
+            self.assertEqual(ids(lista), ["C2", "C1", "C4"], metodo)
+
+
 
 # --- Alejandro: búsquedas y ordenación del catálogo ---
 
