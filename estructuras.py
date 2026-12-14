@@ -29,3 +29,9 @@ class ListaDoble:
         return nuevo
 
     
+    # --- Joan: insertar_despues, insertar_en, eliminar, buscar, indice ---
+
+    # --- Victor: recursividad y ordenacion ---
+
+
+# --- Joan: Pila y Cola ---
