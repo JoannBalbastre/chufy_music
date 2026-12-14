@@ -32,6 +32,25 @@ class ListaDoble:
     # --- Joan: insertar_despues, insertar_en, eliminar, buscar, indice ---
 
     # --- Victor: recursividad y ordenacion ---
+    def duracion_total_rec(self):
+        """Suma recursiva de las duraciones de todas las canciones (D1)."""
+        return self._duracion_desde(self.primero)
+
+    def _duracion_desde(self, nodo):
+        # Caso base: fin de la lista.
+        if nodo is None:
+            return 0
+        # Caso general: duración de este nodo + la del resto.
+        return nodo.dato.duracion + self._duracion_desde(nodo.sig)
+
+    def duracion_total_iter(self):
+        """Suma iterativa de las duraciones (para comparar con D1 en la Parte G)."""
+        total = 0
+        nodo = self.primero
+        while nodo is not None:
+            total += nodo.dato.duracion
+            nodo = nodo.sig
+        return total
 
 
 # --- Joan: Pila y Cola ---
