@@ -16,3 +16,21 @@ def cargar_catalogo(ruta):
             catalogo.append(cancion)
     ordenar_insercion_array(catalogo, lambda c: c.id)  # F1: ordenar por id
     return catalogo
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")  # para que las tildes salgan bien
+    if len(sys.argv) != 3:
+        print("Uso: python main.py catalogo.csv comandos.txt")
+        return
+    catalogo = cargar_catalogo(sys.argv[1])
+    reproductor = Reproductor(catalogo)
+    fichero = open(sys.argv[2], encoding="utf-8")
+    lineas = fichero.readlines()
+    fichero.close()
+    for linea in lineas:
+        linea = linea.strip()
+        if linea != "":  # las líneas vacías se ignoran
+            reproductor.ejecutar(linea)
+
+
+main()
