@@ -1,5 +1,6 @@
 # unittest: búsqueda, ordenación, estabilidad
 import unittest
+import sys
 
 from estructuras import ListaDoble
 # --- Alejandro: imports ---
@@ -145,6 +146,35 @@ class TestOrdenacionLista(unittest.TestCase):
             lista, _ = lista_con(D, A, B)  # 300, 200, 100
             getattr(lista, metodo)(lambda c: c.duracion)
             self.assertEqual(ids(lista), ["C2", "C1", "C4"], metodo)
+
+
+class TestLimiteRecursion(unittest.TestCase):
+
+    def test_recursivas_fallan_con_5000_canciones(self):
+        """D1 y D3 hacen una llamada por nodo: con 5000 pasan el límite de Python."""
+        limite = sys.getrecursionlimit()  # normalmente 1000
+        self.assertLess(limite, 5000)
+        lista = ListaDoble()
+        for i in range(5000):
+            lista.insertar_final(cancion("C" + str(i), "T", "A", 100))
+        self.assertEqual(lista.duracion_total_iter(), 500000)  # la iterativa funciona
+        with self.assertRaises(RecursionError):
+            lista.duracion_total_rec()
+        with self.assertRaises(RecursionError):
+            lista.invertir()
+
+    def test_mergesort_no_falla_con_5000_canciones(self):
+        """D5 parte la lista por la mitad: solo unos 13 niveles de recursión."""
+        lista = ListaDoble()
+        for i in range(5000):
+            lista.insertar_final(cancion("C" + str(i), "T", "A", 5000 - i))
+        lista.ordenar_merge(lambda c: c.duracion)
+        self.assertEqual(lista.primero.dato.duracion, 1)
+        self.assertEqual(lista.ultimo.dato.duracion, 5000)
+
+
+
+
 
 
 
