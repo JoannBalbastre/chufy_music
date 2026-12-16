@@ -7,3 +7,8 @@ def ordenar_insercion(v, clave):    #ordena la lista v por inserción, sin crear
             j -= 1  #siguiente de la izquierda
         v[j + 1] = valor #elemento en el hueco que ha quedado
 
+def busqueda_sequencial(v,id):
+    for cancion in v:
+        if cancion.id == id:
+            return cancion
+    return None
