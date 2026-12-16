@@ -8,11 +8,12 @@ def duracion(segundos):
 
 
 class Cancion:
-      def __init__(self, id, titulo, artista, duracion):
+    def __init__(self, id, titulo, artista, duracion):
+         # guardo cada dato dentro del objeto
           self.id = id
           self.titulo = titulo
           self.artista = artista
-          self.duracion = duracion
+          self.duracion = duracion  # en segundos
 
     def __str__(self):
       return f"{self.id} {self.titulo} - {self.artista} ({duracion(self.duracion)})"
