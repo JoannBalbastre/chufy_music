@@ -7,3 +7,12 @@ def duracion(segundos):
         return f"{minutos}:{segundos:02d}"      # si no llega a una hora, lo devuelvo como m:ss
 
 
+class Cancion:
+      def __init__(self, id, titulo, artista, duracion):
+          self.id = id
+          self.titulo = titulo
+          self.artista = artista
+          self.duracion = duracion
+
+    def __str__(self):
+      return f"{self.id} {self.titulo} - {self.artista} ({duracion(self.duracion)})"
