@@ -12,3 +12,17 @@ def busqueda_sequencial(v,id):  #busca una canción por su id mirando de una en 
         if cancion.id == id:    #si el id coincide, encontrada
             return cancion
     return None
+
+def busqueda_binaria(v, id): 
+     inicio = 0
+     fin = len(v) - 1
+        while inicio <= fin: 
+            medio = (inicio + fin) // 2   
+            if v[medio].id == id:    
+                return v[medio]
+            if v[medio].id < id:  
+                inicio = medio + 1
+            else:   
+                fin = medio - 1
+        return None
+     
