@@ -13,16 +13,25 @@ def busqueda_sequencial(v,id):  #busca una canción por su id mirando de una en 
             return cancion
     return None
 
-def busqueda_binaria(v, id): 
+def busqueda_binaria_iter(v, id): #búsqueda binaria iterativa (v tiene que estar ordenado por id)
      inicio = 0
      fin = len(v) - 1
         while inicio <= fin: 
-            medio = (inicio + fin) // 2   
-            if v[medio].id == id:    
+            medio = (inicio + fin) // 2 #posición del elemento de en medio   
+            if v[medio].id == id:    #si es el de en medio, encontrado
                 return v[medio]
-            if v[medio].id < id:  
+            if v[medio].id < id:  #si el de en medio es menor, sigo por la mitad derecha
                 inicio = medio + 1
-            else:   
+            else:   #si es mayor, sigo por la mitad izquierda
                 fin = medio - 1
         return None
-     
+
+def busqueda_binaria_rec(v, id, inicio, fin):   #búsqueda binaria recursiva (empieza con inicio = 0 y fin = len(v) - 1)
+    if inicio > fin:    #no quedan elementos, no está
+        return None
+    medio = (inicio + fin) // 2 #posición del elemento de en medio
+    if v[medio].id == id:   #si es el de en medio, encontrado
+        return v[medio]
+    if v[medio].id < id:    #busco en la mitad derecha
+        return busqueda_binaria_rec(v, id, medio + 1, fin)
+    return busqueda_binaria_rec(v, id, inicio, medio - 1)   #busco en la mitad izquierda
