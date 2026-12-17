@@ -1,4 +1,6 @@
 from estructuras import Cola, ListaDoble, Pila
+
+
 class Reproductor:
     def __init__(self, catalogo):
         self.catalogo = catalogo
@@ -8,7 +10,7 @@ class Reproductor:
         self.deshacer = Pila()
         self.peticiones = Cola()
 #busqueda en el catalogo para encontrar la cancion  he decidido usar el metodo de ir dicvidiendo por la mitad para no tener que recorrrer toda la lista asi es mas eficiente
-#se hace calculando el medio y comprobando el id si es menor que el id de la cancion significa que va a estar a la derecha de la mitad dando asi que pasemos a buscar al siguientede maneta eficieinte
+#se hace calculando el medio y comprobando el id si es menor que el id de la cancion significa que va a estar a la derecha de la mitad dando asi una busqueda mas eficiente
     def _buscar_catalogo(self, id_cancion):
         inicio = 0
         fin = len(self.catalogo) - 1
@@ -22,3 +24,26 @@ class Reproductor:
             else:
                 fin = medio - 1
         return None
+    CAMPOS = ("titulo", "artista", "duracion")
+    ALGORITMOS = ("INSERCION", "MERGE")
+#tabla con todos los comandos disponibles escrito de esta forma para que se pueda ver que es cada funcion y que es lo que espera como parametro
+#ademas asi se puede ver como hay que escribir el comando para que funcione correctamente y no haya errores
+    def _tabla_comandos(self):
+        return {
+            "AGREGAR": (self._agregar, "uno"),
+            "INSERTAR": (self._insertar, "uno"),
+            "PEDIR": (self._pedir, "uno"),
+            "IR_A": (self._ir_a, "uno"),
+            "HISTORIAL": (self._historial, "uno"),
+            "BUSCAR_ARTISTA": (self._buscar_artista, "texto"),
+            "ORDENAR": (self._ordenar, "texto"),
+            "SIGUIENTE": (self._siguiente, "ninguno"),
+            "ANTERIOR": (self._anterior, "ninguno"),
+            "ELIMINAR": (self._eliminar, "ninguno"),
+            "DESHACER": (self._deshacer, "ninguno"),
+            "PROCESAR": (self._procesar, "ninguno"),
+            "DURACION": (self._duracion, "ninguno"),
+            "INVERTIR": (self._invertir, "ninguno"),
+            "MOSTRAR": (self._mostrar, "ninguno"),
+        }
+
