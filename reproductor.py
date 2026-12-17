@@ -50,6 +50,11 @@ class Reproductor:
         cancion = self._buscar_catalogo(id_cancion)#comrpobamos si la cancion existe en el catalogo 
         if cancion is None:
             print(f"Error: {id_cancion} no existe en el catálogo")#si no mostramos error 
-        return cancion#si es correcto damos la cancion
+        return cancion#si es correcto damos la cancionç
+    
+     def _sonar(self, nodo):
+        self.actual = nodo#guardamos la cancion que esta sonando en el nodo actual
+        self.historial.apilar(nodo.dato)#guardamos la cancion en el historial 
+        print(f"Sonando: {nodo.dato}")#mostramos la cancion que esta sonando 
     
 
