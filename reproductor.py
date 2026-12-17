@@ -46,4 +46,10 @@ class Reproductor:
             "INVERTIR": (self._invertir, "ninguno"),
             "MOSTRAR": (self._mostrar, "ninguno"),
         }
+    def _cancion_o_error(self, id_cancion):
+        cancion = self._buscar_catalogo(id_cancion)#comrpobamos si la cancion existe en el catalogo 
+        if cancion is None:
+            print(f"Error: {id_cancion} no existe en el catálogo")#si no mostramos error 
+        return cancion#si es correcto damos la cancion
+    
 
