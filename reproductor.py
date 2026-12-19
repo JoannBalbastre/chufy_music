@@ -62,6 +62,7 @@ class Reproductor:
         if self.actual is None:#si no hay ninguna cancion sonando la ponemos como actual
             self.actual = nodo
         return nodo#devolvemos el nodo
+    
     def _duracion_texto(self, segundos):#calculamos la duracion de la cancion y la mostramos en horas minutos y segundos 
         horas = segundos // 3600
         minutos = (segundos % 3600) // 60
@@ -69,5 +70,22 @@ class Reproductor:
         if horas:
             return f"{horas}:{minutos:02d}:{seg:02d}"
         return f"{minutos}:{seg:02d}"
+    
+    def _agregar(self, id_cancion):
+        cancion = self._cancion_o_error(id_cancion)#buscamos la cancion 
+        if cancion is None:#si la cancion ya esta añadida no tocamos la lista y salimos de la funcion
+            return
+        self._anadir_al_final(cancion)#si no esta la cancion la añadimos
+        print(f"Añadida: {cancion}")#mostramos un mensaje de añadida y el nombre de la cancion 
+
+    def _insertar(self, id_cancion):#añadimos una cancion pero despues de la que esta sonando actualmente 
+        cancion = self._cancion_o_error(id_cancion)#comrpobamos si la cancion existe en el catalogo
+        if cancion is None:#si la cancion ya esta añadida no tocamos la lista y salimos de la funcion
+            return
+        if self.actual is None:#si no hay ninguna cancion sonando la añadimos al final de la lista
+            self._anadir_al_final(cancion)
+        else:
+            self.lista.insertar_despues(self.actual, cancion)#si no la insertamos despues de la actual
+        print(f"Insertada tras la actual: {cancion}")#mostramos un mensaje con la cancion añadida 
     
 
