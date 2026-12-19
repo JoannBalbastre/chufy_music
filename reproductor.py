@@ -57,4 +57,17 @@ class Reproductor:
         self.historial.apilar(nodo.dato)#guardamos la cancion en el historial 
         print(f"Sonando: {nodo.dato}")#mostramos la cancion que esta sonando 
     
+    def _anadir_al_final(self, cancion):#añadir al final de la cola una cancion 
+        nodo = self.lista.insertar_final(cancion)#insertamos al final la cancion
+        if self.actual is None:#si no hay ninguna cancion sonando la ponemos como actual
+            self.actual = nodo
+        return nodo#devolvemos el nodo
+    def _duracion_texto(self, segundos):#calculamos la duracion de la cancion y la mostramos en horas minutos y segundos 
+        horas = segundos // 3600
+        minutos = (segundos % 3600) // 60
+        seg = segundos % 60
+        if horas:
+            return f"{horas}:{minutos:02d}:{seg:02d}"
+        return f"{minutos}:{seg:02d}"
+    
 
