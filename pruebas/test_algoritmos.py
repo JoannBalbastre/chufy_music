@@ -4,8 +4,8 @@ import sys
 
 from estructuras import ListaDoble
 # --- Alejandro: imports ---
-from cancion import Cancion
-from algoritmos import (ordenar_insercion_array, busqueda_sequencial, busqueda_binaria_iter, busqueda_binaria_rec)
+from cancion import Cancion ## importo la clase Cancion para crear canciones de prueba
+from algoritmos import (ordenar_insercion_array, busqueda_sequencial, busqueda_binaria_iter, busqueda_binaria_rec) ## importo las funciones de algoritmos.py que voy a probar
 
 # --- Víctor: recursividad y ordenación de la lista ---
 class cancion:
@@ -181,6 +181,25 @@ class TestLimiteRecursion(unittest.TestCase):
 
 # --- Alejandro: búsquedas y ordenación del catálogo ---
 
+def crear_catalogo(): # crea un catálogo pequeño y desordenado para usarlo en las pruebas
+    return [Cancion("C07", "Río", "Marta", 245),        # los ids están desordenados a propósito, para probar la ordenación
+            Cancion("C01", "Faros", "Los Faros", 263),
+            Cancion("C05", "Cero", "Nube", 198),
+            Cancion("C03", "Norte", "Sur", 227)]
+
+class TestCancion(unittest.TestCase):   # pruebas de la clase Cancion
+
+    def test_str(self):     # comprueba que una canción se escribe con el formato del enunciado
+        cancion = Cancion("C002", "Luz de marzo", "Los Faros", 212)
+        self.assertEqual(str(cancion), "C002 Luz de marzo - Los Faros (3:32)")
+
+    def test_segundos_con_dos_cifras(self):     # comprueba que los segundos salen siempre con dos cifras
+        self.assertEqual(str(Cancion("C1", "T", "A", 65)), "C1 T - A (1:05)")
+        self.assertEqual(str(Cancion("C1", "T", "A", 9)), "C1 T - A (0:09)")
+
+    def test_mas_de_una_hora(self):     # comprueba el cambio de m:ss a h:mm:ss
+        self.assertEqual(str(Cancion("C1", "T", "A", 3599)), "C1 T - A (59:59)")
+        self.assertEqual(str(Cancion("C1", "T", "A", 3725)), "C1 T - A (1:02:05)")
 
 
 if __name__ == "__main__":
