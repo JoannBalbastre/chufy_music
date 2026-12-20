@@ -5,8 +5,7 @@ import sys
 from estructuras import ListaDoble
 # --- Alejandro: imports ---
 from cancion import Cancion ## importo la clase Cancion para crear canciones de prueba
-from algoritmos import (ordenar_insercion_array, busqueda_sequencial, busqueda_binaria_iter, busqueda_binaria_rec) ## importo las funciones de algoritmos.py que voy a probar
-
+from algoritmos import (ordenar_insercion_array, busqueda_secuencial, busqueda_binaria_iter, busqueda_binaria_rec) ## importo las funciones de algoritmos.py que voy a probar
 # --- Víctor: recursividad y ordenación de la lista ---
 class cancion:
     """Canción de prueba con los mismos campos que Cancion."""
