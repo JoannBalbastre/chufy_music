@@ -75,3 +75,36 @@ def experimento_busqueda():  # experimento 1: compara la búsqueda secuencial co
                      ("binaria, existe", TAMANOS, bin_si),
                      ("binaria, no existe", TAMANOS, bin_no)], "microsegundos")
 
+
+def medir_ordenacion(canciones, algoritmo):  # tiempo medio de ordenar la lista por duración, en milisegundos
+    total = 0  # aquí sumo el tiempo de todas las repeticiones
+    for _ in range(REPETICIONES):  # repito la medida 3 veces
+        lista = crear_lista(canciones)  # lista nueva cada vez, porque la anterior ya quedó ordenada
+        inicio = time.perf_counter()  # empiezo a contar (después de crear la lista)
+        if algoritmo == "INSERCION":  # elijo el algoritmo que me piden
+            lista.ordenar_insercion(lambda c: c.duracion)  # inserción de Víctor, ordena por duración
+        else:
+            lista.ordenar_merge(lambda c: c.duracion)  # mergesort de Víctor, ordena por duración
+        total += time.perf_counter() - inicio  # sumo lo que ha tardado esta vez
+    return total / REPETICIONES * 1000  # media en segundos, por 1000 para pasar a milisegundos
+
+
+def experimento_ordenacion():  # experimento 2: compara inserción y mergesort sobre la lista doble
+    print("\n2. Inserción y mergesort (milisegundos)")  # título de la tabla
+    print(f"{'n':>6} {'datos':>11} {'insercion':>11} {'merge':>9}")  # cabecera de la tabla
+    for orden in ["aleatorios", "ordenados", "inversos"]:  # pruebo los tres tipos de datos
+        insercion, merge = [], []  # tiempos de cada algoritmo para la gráfica
+        for n in TAMANOS:  # para cada tamaño (500 a 8000)
+            canciones = crear_canciones(n)  # al crearlas, la duración ya es aleatoria
+            if orden == "ordenados":  # si quiero datos ya ordenados
+                for i in range(n):
+                    canciones[i].duracion = i  # duraciones 0, 1, 2... de menor a mayor
+            elif orden == "inversos":  # si quiero datos en orden inverso
+                for i in range(n):
+                    canciones[i].duracion = n - i  # duraciones n, n-1, n-2... de mayor a menor
+            insercion.append(medir_ordenacion(canciones, "INSERCION"))  # mido la inserción
+            merge.append(medir_ordenacion(canciones, "MERGE"))  # mido el mergesort con las mismas canciones
+            print(f"{n:>6} {orden:>11} {insercion[-1]:>11.2f} {merge[-1]:>9.2f}")  # fila de la tabla
+        guardar_grafica(f"2_ordenacion_{orden}.png", f"Inserción y mergesort, datos {orden}",  # una gráfica por tipo de datos
+                        [("inserción", TAMANOS, insercion),
+                         ("mergesort", TAMANOS, merge)], "milisegundos")
