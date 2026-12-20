@@ -106,7 +106,6 @@ class TestListaDoble(unittest.TestCase):
         self.assertIsNone(lista.ultimo)
         self.assertEqual(len(lista), 0)
 
-
     def test_buscar_e_indice_no_encontrados(self):
         lista = ListaDoble()
 
@@ -125,7 +124,6 @@ class TestListaDoble(unittest.TestCase):
 
         # Comprobar que el nodo original sigue en la posición cero.
         self.assertEqual(lista.indice(nodo), 0)
-
 
 class TestPila(unittest.TestCase):
 

@@ -52,7 +52,7 @@ class Reproductor:
             print(f"Error: {id_cancion} no existe en el catálogo")#si no mostramos error 
         return cancion#si es correcto damos la cancionç
     
-     def _sonar(self, nodo):
+    def _sonar(self, nodo):
         self.actual = nodo#guardamos la cancion que esta sonando en el nodo actual
         self.historial.apilar(nodo.dato)#guardamos la cancion en el historial 
         print(f"Sonando: {nodo.dato}")#mostramos la cancion que esta sonando 
