@@ -41,3 +41,37 @@ def guardar_grafica(fichero, titulo, curvas, unidad): # dibuja una gráfica con 
     plt.savefig("eficiencia/graficas/" + fichero)     # guardo la imagen en la carpeta de gráficas
     plt.close()     # cierro la gráfica para que no se mezcle con la siguiente
 
+def medir_busqueda(buscar, catalogo, ids):
+    """Tiempo medio de una búsqueda, en microsegundos."""
+    total = 0
+    for _ in range(REPETICIONES):
+        inicio = time.perf_counter()
+        for id in ids:
+            buscar(catalogo, id)
+        total += time.perf_counter() - inicio
+    return total / REPETICIONES / len(ids) * 1000000
+
+
+def experimento_busqueda():  # experimento 1: compara la búsqueda secuencial con la binaria
+    print("\n1. Búsqueda secuencial y binaria (microsegundos por búsqueda)")  # título de la tabla
+    print(f"{'n':>6} {'sec. existe':>12} {'sec. no existe':>15} {'bin. existe':>12} {'bin. no existe':>15}")  # cabecera; :>6 alinea a la derecha con ese ancho
+    sec_si, sec_no, bin_si, bin_no = [], [], [], []  # una lista de tiempos para cada línea de la gráfica
+    for n in TAMANOS:  # repito el experimento para cada tamaño (500 a 8000)
+        catalogo = crear_canciones(n)  # catálogo de n canciones, ya sale ordenado por id
+        existentes = []  # ids que sí están
+        inexistentes = []  # ids que no están
+        for _ in range(BUSQUEDAS):  # preparo 1000 ids de cada tipo
+            i = random.randint(0, n - 1)  # posición al azar del catálogo
+            existentes.append(f"C{2 * i:05d}")  # el id par de esa posición sí está
+            inexistentes.append(f"C{2 * i + 1:05d}")  # el impar de al lado no está, porque solo hay pares
+        sec_si.append(medir_busqueda(busqueda_secuencial, catalogo, existentes))  # secuencial, ids que están
+        sec_no.append(medir_busqueda(busqueda_secuencial, catalogo, inexistentes))  # secuencial, ids que no están
+        bin_si.append(medir_busqueda(busqueda_binaria_iter, catalogo, existentes))  # binaria, ids que están
+        bin_no.append(medir_busqueda(busqueda_binaria_iter, catalogo, inexistentes))  # binaria, ids que no están
+        print(f"{n:>6} {sec_si[-1]:>12.2f} {sec_no[-1]:>15.2f} {bin_si[-1]:>12.2f} {bin_no[-1]:>15.2f}")  # fila de la tabla; [-1] es el último tiempo y .2f pone 2 decimales
+    guardar_grafica("1_busqueda.png", "Búsqueda secuencial y binaria",  # guardo las cuatro líneas en una gráfica
+                    [("secuencial, existe", TAMANOS, sec_si),
+                     ("secuencial, no existe", TAMANOS, sec_no),
+                     ("binaria, existe", TAMANOS, bin_si),
+                     ("binaria, no existe", TAMANOS, bin_no)], "microsegundos")
+
