@@ -106,6 +106,27 @@ class TestListaDoble(unittest.TestCase):
         self.assertIsNone(lista.ultimo)
         self.assertEqual(len(lista), 0)
 
+
+    def test_buscar_e_indice_no_encontrados(self):
+        lista = ListaDoble()
+
+        # Crear un elemento y añadirlo a la lista.
+        dato = SimpleNamespace(id="A")
+        nodo = lista.insertar_final(dato)
+
+        # Comprobar que buscar un ID inexistente devuelve None.
+        self.assertIsNone(lista.buscar("B"))
+
+        # Comprobar que un nodo que no pertenece a la lista devuelve -1.
+        nodo_externo = lista.insertar_final(SimpleNamespace(id="C"))
+        lista.eliminar(nodo_externo)
+
+        self.assertEqual(lista.indice(nodo_externo), -1)
+
+        # Comprobar que el nodo original sigue en la posición cero.
+        self.assertEqual(lista.indice(nodo), 0)
+
+
 class TestPila(unittest.TestCase):
 
     def test_pila(self):
