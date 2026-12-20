@@ -31,6 +31,30 @@ class ListaDoble:
     
     # --- Joan: insertar_despues, insertar_en, eliminar, buscar, indice ---
 
+    def insertar_despues(self, nodo, dato):
+        nuevo = Nodo(dato)
+
+        if self.primero is None:
+            self.primero = nuevo
+            self.ultimo = nuevo
+
+        elif nodo is self.ultimo:
+            nuevo.ant = nodo
+            nodo.sig = nuevo
+            self.ultimo = nuevo
+
+        else:
+            siguiente = nodo.sig
+
+            nuevo.ant = nodo
+            nuevo.sig = siguiente
+
+            nodo.sig = nuevo
+            siguiente.ant = nuevo
+
+        self.n += 1
+        return nuevo
+
     # --- Victor: recursividad y ordenacion ---
     def duracion_total_rec(self):
         """Suma recursiva de las duraciones de todas las canciones (D1)."""
