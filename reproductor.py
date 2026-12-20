@@ -146,3 +146,19 @@ class Reproductor:
         else:#si hay siguiente o anterior ponemos la cancion que hemos guardado como nueva como actual y la ponemos a sonar
             self._sonar(nueva)
 
+    def _deshacer(self):
+        if self.deshacer.es_vacia():#si esta vacia no hay nada que mostrar 
+            print("Nada que deshacer")
+            return
+        cancion, posicion = self.deshacer.desapilar()#sacamos la ultima cancion eliminada y su posicion
+        nodo = self.lista.insertar_en(posicion, cancion)#insertamos la cancion en su posicion original
+        if self.actual is None:#si no hay ninguna cancion sonando la ponemos como actual
+            self.actual = nodo
+        print(f"Restaurada: {cancion} en posición {self.lista.indice(nodo) + 1}")#mostramos que se ha restauradp y donde se ha insertado
+
+    def _buscar_artista(self, artista):
+        ids = self.lista.canciones_de(artista)#buscamos las canciones del artista
+        if ids:#si hay canciones del artista mostramos un mensaje con todas las canciones encontradas
+            print(f"Canciones de {artista}: {', '.join(ids)}")
+        else:#si no hay canciones del artista mostramos un mensaje de que no hay 
+            print(f"Ninguna canción de {artista}")
