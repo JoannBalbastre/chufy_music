@@ -109,7 +109,38 @@ class ListaDoble:
         # Devolvemos el dato que contenía el nodo eliminado.
         return nodo.dato
 
+    def buscar(self, id):
+        nodo = self.primero
+
+        while nodo is not None:
+            # Comprobamos si el ID de la canción coincide con el buscado.
+            if nodo.dato.id == id:
+                return nodo
+
+            nodo = nodo.sig
+
+        # Si terminamos el recorrido sin encontrarlo, devolvemos None.
+        return None
+
+    def indice(self, nodo):
+        actual = self.primero
+        indice = 0
+
+        while actual is not None:
+            # Comprobamos si el nodo actual es el que buscamos.
+            if actual == nodo:
+                return indice
+
+            # Avanzamos al siguiente nodo y aumentamos el índice.
+            actual = actual.sig
+            indice += 1
+
+        # Si terminamos el recorrido sin encontrarlo, devolvemos -1.
+        return -1
+    
+
     # --- Victor: recursividad y ordenacion ---
+
     def duracion_total_rec(self):
         """Suma recursiva de las duraciones de todas las canciones (D1)."""
         return self._duracion_desde(self.primero)
