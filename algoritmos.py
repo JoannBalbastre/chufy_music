@@ -11,7 +11,7 @@ def busqueda_secuencial(v,id):  #busca una canción por su id mirando de una en 
     for cancion in v:  #recorro todas las canciones del catálogo
         if cancion.id == id:    #si el id coincide, encontrada
             return cancion
-        return None
+    return None
 
 
 def busqueda_binaria_iter(v, id): #búsqueda binaria iterativa (v tiene que estar ordenado por id)
@@ -25,7 +25,7 @@ def busqueda_binaria_iter(v, id): #búsqueda binaria iterativa (v tiene que esta
             inicio = medio + 1
         else:   #si es mayor, sigo por la mitad izquierda
             fin = medio - 1
-        return None
+    return None
 
 def busqueda_binaria_rec(v, id, inicio, fin):   #búsqueda binaria recursiva (empieza con inicio = 0 y fin = len(v) - 1)
     if inicio > fin:    #no quedan elementos, no está

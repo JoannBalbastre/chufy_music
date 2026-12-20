@@ -136,3 +136,35 @@ def experimento_duracion():  # experimento 3: compara la duración recursiva (D1
     guardar_grafica("3_duracion.png", "Duración total recursiva e iterativa",  # gráfica con las dos líneas
                     [("recursiva", tamanos_rec, recursiva),  # la recursiva solo hasta donde funciona
                      ("iterativa", tamanos, iterativa)], "microsegundos")  # la iterativa con todos los tamaños
+
+def experimento_insertar():  # experimento 4: insertar en medio en la lista doble frente a la lista de Python
+    print("\n4. Insertar en medio (microsegundos por inserción)")  # título de la tabla
+    print(f"{'n':>6} {'ListaDoble':>11} {'list.insert':>12}")  # cabecera de la tabla
+    enlazada, array = [], []  # tiempos de cada estructura para la gráfica
+    nueva = Cancion("N", "Nueva", "Artista", 100)  # canción que voy a insertar todo el rato
+    for n in TAMANOS:  # para cada tamaño (500 a 8000)
+        total_enlazada = 0  # suma de tiempos de la lista doble
+        total_array = 0  # suma de tiempos de la lista de Python
+        for _ in range(REPETICIONES):  # repito la medida 3 veces
+            canciones = crear_canciones(n)  # lista de Python con n canciones
+            lista = crear_lista(canciones)  # la misma, pero en una lista doble
+            nodo = lista.primero  # empiezo por el primer nodo
+            for _ in range(n // 2 - 1):  # avanzo hasta el nodo de en medio (esto no se mide)
+                nodo = nodo.sig  # paso al siguiente nodo
+
+            inicio = time.perf_counter()  # empiezo a contar la lista doble
+            for _ in range(INSERCIONES):  # hago 100 inserciones
+                lista.insertar_despues(nodo, nueva)  # inserto detrás del nodo de en medio, O(1)
+            total_enlazada += time.perf_counter() - inicio  # sumo lo que ha tardado
+
+            inicio = time.perf_counter()  # empiezo a contar la lista de Python
+            for _ in range(INSERCIONES):  # hago 100 inserciones
+                canciones.insert(n // 2, nueva)  # inserto en la posición de en medio, O(n)
+            total_array += time.perf_counter() - inicio  # sumo lo que ha tardado
+        enlazada.append(total_enlazada / REPETICIONES / INSERCIONES * 1000000)  # media de una inserción, en microsegundos
+        array.append(total_array / REPETICIONES / INSERCIONES * 1000000)  # media de una inserción, en microsegundos
+        print(f"{n:>6} {enlazada[-1]:>11.3f} {array[-1]:>12.3f}")  # fila de la tabla, con 3 decimales porque los tiempos son muy pequeños
+    guardar_grafica("4_insertar_medio.png", "Insertar en medio",  # gráfica con las dos líneas
+                    [("insertar_despues", TAMANOS, enlazada),
+                     ("list.insert", TAMANOS, array)], "microsegundos")
+
