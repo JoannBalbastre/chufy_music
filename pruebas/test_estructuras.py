@@ -1,6 +1,6 @@
 import unittest
 from types import SimpleNamespace
-from estructuras import ListaDoble
+from estructuras import ListaDoble, Pila
 
 
 class TestListaDoble(unittest.TestCase):
@@ -46,6 +46,31 @@ class TestListaDoble(unittest.TestCase):
         with self.assertRaises(IndexError):
             lista.insertar_en(-1, "X")
 
+class TestPila(unittest.TestCase):
+
+    def test_pila(self):
+        pila = Pila()
+
+        # Añadir elementos a la pila.
+        pila.apilar("A")
+        pila.apilar("B")
+
+        # Comprobar que el último elemento añadido está arriba.
+        self.assertEqual(pila.cima(), "B")
+
+        # Comprobar que se extraen en orden LIFO.
+        self.assertEqual(pila.desapilar(), "B")
+        self.assertEqual(pila.desapilar(), "A")
+
+        # Comprobar que la pila queda vacía.
+        self.assertTrue(pila.es_vacia())
+
+        # Comprobar los errores al consultar o extraer de una pila vacía.
+        with self.assertRaises(IndexError):
+            pila.desapilar()
+
+        with self.assertRaises(IndexError):
+            pila.cima()
 
 if __name__ == "__main__":
     unittest.main()
