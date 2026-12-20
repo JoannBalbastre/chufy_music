@@ -34,24 +34,30 @@ class ListaDoble:
     def insertar_despues(self, nodo, dato):
         nuevo = Nodo(dato)
 
+        # Si la lista está vacía, el nuevo nodo será el primero y el último.
         if self.primero is None:
             self.primero = nuevo
             self.ultimo = nuevo
 
+        # Si insertamos después del último, actualizamos el final de la lista.
         elif nodo is self.ultimo:
             nuevo.ant = nodo
             nodo.sig = nuevo
             self.ultimo = nuevo
 
         else:
+            # Guardamos el nodo que estaba después del nodo indicado.
             siguiente = nodo.sig
 
+            # Conectamos el nuevo nodo con sus dos vecinos.
             nuevo.ant = nodo
             nuevo.sig = siguiente
 
+            # Actualizamos los enlaces de los nodos vecinos.
             nodo.sig = nuevo
             siguiente.ant = nuevo
 
+        # Actualizamos el número de elementos de la lista.
         self.n += 1
         return nuevo
 
@@ -246,4 +252,5 @@ class ListaDoble:
             return resto
         cola.sig = resto
         return cabeza
+    
 # --- Joan: Pila y Cola ---
