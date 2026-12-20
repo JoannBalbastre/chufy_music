@@ -218,5 +218,62 @@ class Reproductor:
             marca = "*" if nodo is self.actual else " "#si es la cancion actual mostramos un asterisco sino un espacio
             print(f"{marca} {indice}. {nodo.dato}")#mostramos el indice y la cancion
             nodo, indice = nodo.sig, indice + 1#actualizamos el nodo y el indice
+     #ejecutamos el comando llamando a _ejecutar haciendo un try si no se puede salta error
+    def ejecutar(self, linea):
+        try:
+            self._ejecutar(linea)
+        except Exception:
+            print("Error: no se pudo ejecutar el comando")
+
+    def _ejecutar(self, linea):
+        linea = linea.replace("\ufeff", "").strip()#dejamos la linia limpia evitamos espacios puestos sin querrer para que no de probelemas 
+        if not linea:#si no hay linia no hacemos nada
+            return
+        print(f"> {linea}")#eco del comando que se pide en el enunciado no se debe imprimir en main.py
+
+        comando, _, resto = linea.partition(" ")#separamos el comando de del resto es decir si queremos el AGREGAR 1 separamos agreagar de 1 asi es mas facil trabajar con el comando y el parametro
+        #esto nos permite hacerlo .partition que nos debvuelve una tupla con el comando y el resto de la linia
+        resto = resto.strip()
+
+        comandos = self._tabla_comandos()#comprobacion para comandos no existentews
+        if comando not in comandos:
+            print(f"Comando desconocido: {comando}")
+            return
+        metodo, tipo = comandos[comando]#aqui extraemos lo que antes en la lista de comandos hemosm dicho que era el parametro que espera cada comando
+
+        if tipo == "ninguno":
+            if resto:
+                print("Error: parámetros no válidos")#si no se espera un parametro y se pone uno debemos de mostrar un error 
+                return
+            metodo()
+        elif comando == "ORDENAR":#ordenadar es un metodo difente ya que comprueba por si mismo si el parametro es valido o ni y da error si es el mismo 
+            metodo(resto)
+        elif not resto:
+            print("Error: falta el argumento")#si necesita argumento y no tiene mostramos un error
+        elif tipo == "uno" and len(resto.split()) != 1:
+            print("Error: parámetros no válidos")
+        else:
+            metodo(resto)#si todo es correcto llamamos al metodo
+            
+
+        if comando == "ORDENAR":#es un metodo diferente a si que debemos hacerlo asi para evitar el error 
+            if (
+                len(argumentos) != 2
+                or argumentos[0] not in ("titulo", "artista", "duracion")
+                or argumentos[1] not in ("INSERCION", "MERGE")
+            ):
+                print("Error: parámetros de ORDENAR no válidos")
+                return
+
+            campo, algoritmo = argumentos#guardamos los parametros en variables
+            clave = lambda cancion: getattr(cancion, campo)#guardamos la clave para ordenar por el campo que nos han pasado
+            if algoritmo == "INSERCION":#si es insecion la insertamos la cancion en la lista
+                self.lista.ordenar_insercion(clave)
+            else:#si es merge la ordenamos con merge
+                self.lista.ordenar_merge(clave)
+            print(f"Lista ordenada por {campo} ({algoritmo})")
+            return
+
+        print(f"Comando desconocido: {comando}")#si el comando no esta mostramos un mensaje de error
     
     
