@@ -87,5 +87,27 @@ class Reproductor:
         else:
             self.lista.insertar_despues(self.actual, cancion)#si no la insertamos despues de la actual
         print(f"Insertada tras la actual: {cancion}")#mostramos un mensaje con la cancion añadida 
-    
+
+    def _pedir(self, id_cancion):
+        cancion = self._cancion_o_error(id_cancion)#buscamos la cancion en el catalogo
+        if cancion is None:#si la cancion ya esta añadida no tocamos la lista y salimos de la funcion
+            return
+        self.peticiones.encolar(cancion)#si la cancion existe la añadimos a la cola de peticiones
+        print(f"Petición registrada: {id_cancion} (en cola: {len(self.peticiones)})")#mostramos un mensaje confirmando que se ha aladido
+
+    def _procesar(self):
+        procesadas = 0
+        while not self.peticiones.es_vacia():#se repite hasta que la cola este vacia si esta vacia no hay nada que procesar
+            self._anadir_al_final(self.peticiones.desencolar())#scaa la peticion mas antiguade la cola y la inserta al final de la lista de reproduccion
+            procesadas += 1#contadro de procesadas aumenta
+        print(f"Procesadas {procesadas} peticiones")#mostramos un m ensaje con las canciones procesadas
+
+    def _siguiente(self):
+        if self.actual is None:#si esta vacio no mostramos nada 
+            print("Lista vacía")
+        elif self.actual.sig is None:#si es la ultima mostramos que no hay siguiente y la cancion actual
+            print(f"Fin de la lista. Canción actual: {self.actual.dato}")
+        else:#se mjestra la siguiente cancion
+            self._sonar(self.actual.sig)
+
 
