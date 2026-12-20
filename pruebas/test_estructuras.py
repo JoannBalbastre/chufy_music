@@ -125,6 +125,21 @@ class TestListaDoble(unittest.TestCase):
         # Comprobar que el nodo original sigue en la posición cero.
         self.assertEqual(lista.indice(nodo), 0)
 
+    def test_insertar_en_indice_mayor_que_tamano(self):
+        # Creamos una lista con dos elementos.
+        lista = ListaDoble()
+        lista.insertar_final("A")
+        lista.insertar_final("B")
+
+        # Intentar insertar fuera de los límites debe producir IndexError.
+        with self.assertRaises(IndexError):
+            lista.insertar_en(3, "C")
+
+        # Comprobamos que la lista no ha cambiado.
+        self.assertEqual(len(lista), 2)
+        self.assertEqual(lista.primero.dato, "A")
+        self.assertEqual(lista.ultimo.dato, "B")
+
 class TestPila(unittest.TestCase):
 
     def test_pila(self):
