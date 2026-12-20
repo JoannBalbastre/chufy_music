@@ -8,22 +8,22 @@ def ordenar_insercion_array(v, clave):    #ordena la lista v por inserción, sin
         v[j + 1] = valor #elemento en el hueco que ha quedado
 
 def busqueda_sequencial(v,id):  #busca una canción por su id mirando de una en una
-        for cancion in v:  #recorro todas las canciones del catálogo
+    for cancion in v:  #recorro todas las canciones del catálogo
         if cancion.id == id:    #si el id coincide, encontrada
             return cancion
         return None
 
 def busqueda_binaria_iter(v, id): #búsqueda binaria iterativa (v tiene que estar ordenado por id)
-     inicio = 0
-     fin = len(v) - 1
-        while inicio <= fin: 
-            medio = (inicio + fin) // 2 #posición del elemento de en medio   
-            if v[medio].id == id:    #si es el de en medio, encontrado
-                return v[medio]
-            if v[medio].id < id:  #si el de en medio es menor, sigo por la mitad derecha
-                inicio = medio + 1
-            else:   #si es mayor, sigo por la mitad izquierda
-                fin = medio - 1
+    inicio = 0
+    fin = len(v) - 1
+    while inicio <= fin: 
+        medio = (inicio + fin) // 2 #posición del elemento de en medio   
+        if v[medio].id == id:    #si es el de en medio, encontrado
+            return v[medio]
+        if v[medio].id < id:  #si el de en medio es menor, sigo por la mitad derecha
+            inicio = medio + 1
+        else:   #si es mayor, sigo por la mitad izquierda
+            fin = medio - 1
         return None
 
 def busqueda_binaria_rec(v, id, inicio, fin):   #búsqueda binaria recursiva (empieza con inicio = 0 y fin = len(v) - 1)
