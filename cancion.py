@@ -4,7 +4,7 @@ def duracion(segundos):
     segundos = segundos % 60        # segundos que sobran al quitar los minutos
     if horas > 0:       # si llega a una hora, lo devuelvo como h:mm:ss
             return f"{horas}:{minutos:02d}:{segundos:02d}"          # :02d pone siempre dos cifras (5 -> 05)
-        return f"{minutos}:{segundos:02d}"      # si no llega a una hora, lo devuelvo como m:ss
+    return f"{minutos}:{segundos:02d}"      # si no llega a una hora, lo devuelvo como m:ss
 
 
 class Cancion:
