@@ -31,7 +31,116 @@ class ListaDoble:
     
     # --- Joan: insertar_despues, insertar_en, eliminar, buscar, indice ---
 
+    def insertar_despues(self, nodo, dato):
+        nuevo = Nodo(dato)
+
+        # Si la lista está vacía, el nuevo nodo será el primero y el último.
+        if self.primero is None:
+            self.primero = nuevo
+            self.ultimo = nuevo
+
+        # Si insertamos después del último, actualizamos el final de la lista.
+        elif nodo is self.ultimo:
+            nuevo.ant = nodo
+            nodo.sig = nuevo
+            self.ultimo = nuevo
+
+        else:
+            # Guardamos el nodo que estaba después del nodo indicado.
+            siguiente = nodo.sig
+
+            # Conectamos el nuevo nodo con sus dos vecinos.
+            nuevo.ant = nodo
+            nuevo.sig = siguiente
+
+            # Actualizamos los enlaces de los nodos vecinos.
+            nodo.sig = nuevo
+            siguiente.ant = nuevo
+
+        # Actualizamos el número de elementos de la lista.
+        self.n += 1
+        return nuevo
+
+    def insertar_en(self, i, dato):
+        if i < 0 or i > self.n:
+            raise IndexError("Índice fuera de rango")
+
+        # Si insertamos al final, aprovechamos el método existente.
+        if i == self.n:
+            return self.insertar_final(dato)
+
+        # Si insertamos al principio, actualizamos el primer nodo.
+        if i == 0:
+            nuevo = Nodo(dato)
+            nuevo.sig = self.primero
+            self.primero.ant = nuevo
+            self.primero = nuevo
+            self.n += 1
+            return nuevo
+
+        # Recorremos la lista hasta encontrar el nodo anterior a la posición donde queremos insertar.
+        nodo = self.primero
+        for _ in range(i - 1):
+            nodo = nodo.sig
+
+        # Reutilizamos insertar_despues para realizar la inserción.
+        return self.insertar_despues(nodo, dato)
+
+    def eliminar(self, nodo):
+        if nodo.ant is not None:
+            nodo.ant.sig = nodo.sig
+        else:
+            # Si no tiene anterior, estamos eliminando el primero.
+            self.primero = nodo.sig
+
+        # Si tiene un nodo siguiente, actualizamos su enlace anterior.
+        if nodo.sig is not None:
+            nodo.sig.ant = nodo.ant
+        else:
+            # Si no tiene siguiente, estamos eliminando el último.
+            self.ultimo = nodo.ant
+
+        nodo.ant = None
+        nodo.sig = None
+
+        # Actualizamos el número de elementos.
+        self.n -= 1
+
+        # Devolvemos el dato que contenía el nodo eliminado.
+        return nodo.dato
+
+    def buscar(self, id):
+        nodo = self.primero
+
+        while nodo is not None:
+            # Comprobamos si el ID de la canción coincide con el buscado.
+            if nodo.dato.id == id:
+                return nodo
+
+            nodo = nodo.sig
+
+        # Si terminamos el recorrido sin encontrarlo, devolvemos None.
+        return None
+
+    def indice(self, nodo):
+        actual = self.primero
+        indice = 0
+
+        while actual is not None:
+            # Comprobamos si el nodo actual es el que buscamos.
+            if actual == nodo:
+                return indice
+
+            # Avanzamos al siguiente nodo y aumentamos el índice.
+            actual = actual.sig
+            indice += 1
+
+        # Si terminamos el recorrido sin encontrarlo, devolvemos -1.
+        return -1
+    
+
     # --- Victor: recursividad y ordenacion ---
+
     def duracion_total_rec(self):
         """Suma recursiva de las duraciones de todas las canciones (D1)."""
         return self._duracion_desde(self.primero)
@@ -184,4 +293,91 @@ class ListaDoble:
             return resto
         cola.sig = resto
         return cabeza
+    
 # --- Joan: Pila y Cola ---
+
+class Pila:
+    def __init__(self):
+        # El tope apunta al último elemento introducido.
+        self.tope = None
+
+    def es_vacia(self):
+        return self.tope is None
+
+    def apilar(self, dato):
+        # Creamos un nodo nuevo que apunta al antiguo tope.
+        nuevo = Nodo(dato)
+        nuevo.sig = self.tope
+
+        # El nuevo nodo pasa a ser el tope de la pila.
+        self.tope = nuevo
+
+    def desapilar(self):
+        if self.es_vacia():
+            raise IndexError("La pila está vacía")
+
+        # Guardamos el dato y avanzamos el tope al siguiente nodo.
+        dato = self.tope.dato
+        self.tope = self.tope.sig
+
+        return dato
+
+    def cima(self):
+        # Consultamos el último elemento.
+        if self.es_vacia():
+            raise IndexError("La pila está vacía")
+
+        return self.tope.dato
+
+class Cola:
+    def __init__(self):
+        self.frente_nodo = None
+        self.final_nodo = None
+        self.n = 0
+
+    def es_vacia(self):
+        return self.frente_nodo is None
+
+    def __len__(self):
+        # Devolvemos el número de elementos sin recorrer la cola.
+        return self.n
+
+    def encolar(self, dato):
+        # Creamos un nodo nuevo que inicialmente no apunta a nadie.
+        nuevo = Nodo(dato)
+
+        # Si está vacía, el nuevo nodo será el primero.
+        if self.es_vacia():
+            self.frente_nodo = nuevo
+        else:
+            # Conectamos el último nodo con el nuevo.
+            self.final_nodo.sig = nuevo
+
+        # Actualizamos el último nodo de la cola.
+        self.final_nodo = nuevo
+        self.n += 1
+
+    def desencolar(self):
+        # No podemos sacar elementos de una cola vacía.
+        if self.es_vacia():
+            raise IndexError("La cola está vacía")
+
+        # Guardamos el dato del primer nodo.
+        dato = self.frente_nodo.dato
+
+        # Avanzamos el frente al siguiente nodo.
+        self.frente_nodo = self.frente_nodo.sig
+        self.n -= 1
+
+        # Si era el último elemento, la cola vuelve a quedar vacía.
+        if self.frente_nodo is None:
+            self.final_nodo = None
+
+        return dato
+
+    def frente(self):
+        # Consultamos el primer elemento sin eliminarlo.
+        if self.es_vacia():
+            raise IndexError("La cola está vacía")
+
+        return self.frente_nodo.dato
