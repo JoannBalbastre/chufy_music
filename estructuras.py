@@ -328,3 +328,56 @@ class Pila:
             raise IndexError("La pila está vacía")
 
         return self.tope.dato
+
+class Cola:
+    def __init__(self):
+        self.frente_nodo = None
+        self.final_nodo = None
+        self.n = 0
+
+    def es_vacia(self):
+        return self.frente_nodo is None
+
+    def __len__(self):
+        # Devolvemos el número de elementos sin recorrer la cola.
+        return self.n
+
+    def encolar(self, dato):
+        # Creamos un nodo nuevo que inicialmente no apunta a nadie.
+        nuevo = Nodo(dato)
+
+        # Si está vacía, el nuevo nodo será el primero.
+        if self.es_vacia():
+            self.frente_nodo = nuevo
+        else:
+            # Conectamos el último nodo con el nuevo.
+            self.final_nodo.sig = nuevo
+
+        # Actualizamos el último nodo de la cola.
+        self.final_nodo = nuevo
+        self.n += 1
+
+    def desencolar(self):
+        # No podemos sacar elementos de una cola vacía.
+        if self.es_vacia():
+            raise IndexError("La cola está vacía")
+
+        # Guardamos el dato del primer nodo.
+        dato = self.frente_nodo.dato
+
+        # Avanzamos el frente al siguiente nodo.
+        self.frente_nodo = self.frente_nodo.sig
+        self.n -= 1
+
+        # Si era el último elemento, la cola vuelve a quedar vacía.
+        if self.frente_nodo is None:
+            self.final_nodo = None
+
+        return dato
+
+    def frente(self):
+        # Consultamos el primer elemento sin eliminarlo.
+        if self.es_vacia():
+            raise IndexError("La cola está vacía")
+
+        return self.frente_nodo.dato
