@@ -7,7 +7,7 @@ def ordenar_insercion_array(v, clave):    #ordena la lista v por inserción, sin
             j -= 1  #siguiente de la izquierda
         v[j + 1] = valor #elemento en el hueco que ha quedado
 
-def busqueda_sequencial(v,id):  #busca una canción por su id mirando de una en una
+def busqueda_secuencial(v,id):  #busca una canción por su id mirando de una en una
     for cancion in v:  #recorro todas las canciones del catálogo
         if cancion.id == id:    #si el id coincide, encontrada
             return cancion
