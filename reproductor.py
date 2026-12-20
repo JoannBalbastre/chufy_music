@@ -162,3 +162,26 @@ class Reproductor:
             print(f"Canciones de {artista}: {', '.join(ids)}")
         else:#si no hay canciones del artista mostramos un mensaje de que no hay 
             print(f"Ninguna canción de {artista}")
+
+    def _duracion(self):
+        segundos = self.lista.duracion_total_rec()#calculamos la duracion total de la lista de reproduccion
+        print(f"Duración total: {self._duracion_texto(segundos)} "  f"({len(self.lista)} canciones)")#mostramos un texto con la duracion 
+
+    def _ordenar(self, resto):
+        partes = resto.split()#dividimos el resto
+        if (len(partes) != 2 or partes[0] not in self.CAMPOS#mostrasmos eroro si se han insertado mal los parametros 
+                or partes[1] not in self.ALGORITMOS):
+            print("Error parámetros de ORDENAR equivocados")#mostramos el mensaje de eeror
+            return
+        campo, algoritmo = partes#guardamos los parametros en variables
+        clave = lambda cancion: getattr(cancion, campo)
+        if algoritmo == "INSERCION":#si es insecion la insertamos la cancion en la lista
+            self.lista.ordenar_insercion(clave)
+        else:#si es merge la ordenamos con merge
+            self.lista.ordenar_merge(clave)
+        print(f"Lista ordenada por {campo} ({algoritmo})")#y mostramos el mensaje con campo y algoritmo
+
+    def _invertir(self):#invertimos la lista de reproduccion
+        self.lista.invertir()
+        print("Lista invertida")
+    
