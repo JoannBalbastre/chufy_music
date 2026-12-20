@@ -76,6 +76,23 @@ class ListaDoble:
 
         return self.insertar_despues(nodo, dato)
 
+    def eliminar(self, nodo):
+        if nodo.ant is not None:
+            nodo.ant.sig = nodo.sig
+        else:
+            self.primero = nodo.sig
+
+        if nodo.sig is not None:
+            nodo.sig.ant = nodo.ant
+        else:
+            self.ultimo = nodo.ant
+
+        nodo.ant = None
+        nodo.sig = None
+
+        self.n -= 1
+        return nodo.dato
+
     # --- Victor: recursividad y ordenacion ---
     def duracion_total_rec(self):
         """Suma recursiva de las duraciones de todas las canciones (D1)."""
