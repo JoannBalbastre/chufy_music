@@ -46,6 +46,38 @@ class TestListaDoble(unittest.TestCase):
         with self.assertRaises(IndexError):
             lista.insertar_en(-1, "X")
 
+    
+    def test_insertar_despues_casos_borde(self):
+        lista = ListaDoble()
+
+        # Insertar en una lista vacía.
+        a = lista.insertar_despues(None, "A")
+
+        self.assertIs(lista.primero, a)
+        self.assertIs(lista.ultimo, a)
+        self.assertEqual(len(lista), 1)
+
+        # Insertar después del último nodo.
+        b = lista.insertar_despues(a, "B")
+
+        self.assertIs(a.sig, b)
+        self.assertIs(b.ant, a)
+        self.assertIs(lista.ultimo, b)
+
+        # Insertar en medio de la lista.
+        c = lista.insertar_despues(a, "C")
+
+        self.assertIs(a.sig, c)
+        self.assertIs(c.ant, a)
+        self.assertIs(c.sig, b)
+        self.assertIs(b.ant, c)
+
+        # Comprobar el tamaño y el orden de los nodos.
+        self.assertEqual(len(lista), 3)
+        self.assertIs(lista.primero, a)
+        self.assertIs(lista.ultimo, b)
+
+
 class TestPila(unittest.TestCase):
 
     def test_pila(self):
