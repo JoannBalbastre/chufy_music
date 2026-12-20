@@ -243,7 +243,7 @@ class TestBusquedas(unittest.TestCase): # pruebas de las tres búsquedas (E2, E3
         for id in ("C00", "C04", "C99"):         # menor que todos, en medio de dos y mayor que todos
             self.assertEqual(self.buscar_con_las_tres(id), [None, None, None])
 
-    def test_catalogo_vacio(self):     # caso borde: catálogo vacío
+    def test_catalogo_vacio(self):     # caso borde: catálogo vacío 
         self.catalogo = []
         self.assertEqual(self.buscar_con_las_tres("C01"), [None, None, None])
 
