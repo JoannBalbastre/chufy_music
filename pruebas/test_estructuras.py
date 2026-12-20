@@ -2,7 +2,6 @@ import unittest
 from types import SimpleNamespace
 from estructuras import ListaDoble, Pila, Cola
 
-
 class TestListaDoble(unittest.TestCase):
 
     def test_lista_doble(self):
@@ -46,7 +45,6 @@ class TestListaDoble(unittest.TestCase):
         with self.assertRaises(IndexError):
             lista.insertar_en(-1, "X")
 
-    
     def test_insertar_despues_casos_borde(self):
         lista = ListaDoble()
 
@@ -76,7 +74,37 @@ class TestListaDoble(unittest.TestCase):
         self.assertEqual(len(lista), 3)
         self.assertIs(lista.primero, a)
         self.assertIs(lista.ultimo, b)
+    
+    def test_eliminar_desconecta_nodos(self):
+        lista = ListaDoble()
 
+        # Crear una lista con tres nodos.
+        a = lista.insertar_final("A")
+        b = lista.insertar_final("B")
+        c = lista.insertar_final("C")
+
+        # Eliminar el nodo intermedio.
+        lista.eliminar(b)
+
+        # Comprobar que sus referencias quedan desconectadas.
+        self.assertIsNone(b.ant)
+        self.assertIsNone(b.sig)
+
+        # Comprobar que los nodos restantes siguen enlazados.
+        self.assertIs(a.sig, c)
+        self.assertIs(c.ant, a)
+        self.assertEqual(len(lista), 2)
+
+        # Eliminar el primero y comprobar que se actualiza la cabeza.
+        lista.eliminar(a)
+        self.assertIs(lista.primero, c)
+        self.assertIsNone(c.ant)
+
+        # Eliminar el último y comprobar que la lista queda vacía.
+        lista.eliminar(c)
+        self.assertIsNone(lista.primero)
+        self.assertIsNone(lista.ultimo)
+        self.assertEqual(len(lista), 0)
 
 class TestPila(unittest.TestCase):
 
