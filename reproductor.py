@@ -184,4 +184,39 @@ class Reproductor:
     def _invertir(self):#invertimos la lista de reproduccion
         self.lista.invertir()
         print("Lista invertida")
+
+    def _historial(self, resto):
+        try:#intentamos convertir el resto a un entero para saber cuantas canciones mostrar del historial
+            cantidad = int(resto)
+        except ValueError:#si hay error mostramos un mensaje de error
+            print("argumento no válido")
+            return
+        if cantidad < 0:#si es negativo mostramos un mensaje de error
+            print("argumento no válido")
+            return
+        temporal = Pila()#guardamos temporamente en una pila
+        ids = []#guardamos los ids de las canciones que vamos a mostrar
+        while len(ids) < cantidad and not self.historial.es_vacia():#usamos un bucle para ir sacando las canciones del historial
+            cancion = self.historial.desapilar()
+            ids.append(cancion.id)
+            temporal.apilar(cancion)
+        while not temporal.es_vacia():#usamos otro bucle para ir devolviendo las canciones al historial
+            self.historial.apilar(temporal.desapilar())
+
+        if ids:#mostramos el historial si hay canciones en el historial
+            print(f"Historial (últimas {len(ids)}): {', '.join(ids)}")
+        else:#si esta vacio mostramos que no hay canciones en el historial
+            print("Historial (últimas 0): (vacío)")
+
+    def _mostrar(self):
+        if self.lista.es_vacia():#si esta vacia no podemos mostrar nada
+            print("(lista vacía)")
+            return
+        print(f"Lista ({len(self.lista)} canciones):")#mostramos el numero de canciones
+        nodo, indice = self.lista.primero, 1#inicializamos el nodo y el indice
+        while nodo is not None:#usamos un bucle para ir mostrando las canciones de la lista
+            marca = "*" if nodo is self.actual else " "#si es la cancion actual mostramos un asterisco sino un espacio
+            print(f"{marca} {indice}. {nodo.dato}")#mostramos el indice y la cancion
+            nodo, indice = nodo.sig, indice + 1#actualizamos el nodo y el indice
+    
     
