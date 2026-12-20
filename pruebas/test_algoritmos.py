@@ -222,5 +222,30 @@ class TestOrdenacionCatalogo(unittest.TestCase): # pruebas de la ordenación del
             self.assertEqual(numeros, [1, 2, 3, 4])             # las dos tienen que acabar igual
 
 
+class TestBusquedas(unittest.TestCase): # pruebas de las tres búsquedas (E2, E3 y D4)
+
+    def setUp(self):     # se ejecuta antes de cada test: prepara un catálogo nuevo y ordenado
+        self.catalogo = crear_catalogo()
+        ordenar_insercion_array(self.catalogo, lambda c: c.id)         # la binaria necesita el catálogo ordenado por id
+
+    def buscar_con_las_tres(self, id):     # función de ayuda: busca el id con las tres búsquedas a la vez
+        v = self.catalogo
+        return [busqueda_secuencial(v, id),         # devuelve una lista con los tres resultados
+                busqueda_binaria_iter(v, id),
+                busqueda_binaria_rec(v, id, 0, len(v) - 1)]
+
+    def test_encuentran_todas(self):     # comprueba que las tres encuentran todas las canciones
+        for cancion in self.catalogo:         # incluye la primera, la última y las de en medio
+            for resultado in self.buscar_con_las_tres(cancion.id):
+                self.assertIs(resultado, cancion)                 # tiene que devolver esa misma canción, no otra
+
+    def test_no_existe(self):     # comprueba que devuelven None si el id no existe
+        for id in ("C00", "C04", "C99"):         # menor que todos, en medio de dos y mayor que todos
+            self.assertEqual(self.buscar_con_las_tres(id), [None, None, None])
+
+    def test_catalogo_vacio(self):     # caso borde: catálogo vacío
+        self.catalogo = []
+        self.assertEqual(self.buscar_con_las_tres("C01"), [None, None, None])
+
 if __name__ == "__main__":
     unittest.main()
