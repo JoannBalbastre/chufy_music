@@ -108,3 +108,31 @@ def experimento_ordenacion():  # experimento 2: compara inserción y mergesort s
         guardar_grafica(f"2_ordenacion_{orden}.png", f"Inserción y mergesort, datos {orden}",  # una gráfica por tipo de datos
                         [("inserción", TAMANOS, insercion),
                          ("mergesort", TAMANOS, merge)], "milisegundos")
+
+
+def medir_duracion(funcion):  # tiempo medio de calcular la duración total, en microsegundos
+    inicio = time.perf_counter()  # empiezo a contar
+    for _ in range(100):  # la llamo 100 veces porque una sola es demasiado rápida para medirla bien
+        funcion()  # ejecuto la función que me pasan (recursiva o iterativa)
+    return (time.perf_counter() - inicio) / 100 * 1000000  # media de una llamada, por 1000000 para pasar a microsegundos
+
+
+def experimento_duracion():  # experimento 3: compara la duración recursiva (D1) con la iterativa
+    print("\n3. Duración total recursiva e iterativa (microsegundos)")  # título de la tabla
+    print("Límite de recursión de Python:", sys.getrecursionlimit())  # muestro el límite (normalmente 1000)
+    print(f"{'n':>6} {'recursiva':>10} {'iterativa':>10}")  # cabecera de la tabla
+    tamanos = [100, 200, 400] + TAMANOS  # añado tamaños pequeños para tener puntos de la recursiva antes de que falle
+    recursiva, iterativa = [], []  # tiempos de cada versión
+    tamanos_rec = []  # tamaños en los que la recursiva no falla
+    for n in tamanos:  # para cada tamaño
+        lista = crear_lista(crear_canciones(n))  # creo la lista doble con n canciones
+        iterativa.append(medir_duracion(lista.duracion_total_iter))  # mido la iterativa, que nunca falla
+        try:  # intento medir la recursiva
+            recursiva.append(medir_duracion(lista.duracion_total_rec))  # mido la recursiva
+            tamanos_rec.append(n)  # apunto el tamaño solo si ha funcionado
+            print(f"{n:>6} {recursiva[-1]:>10.2f} {iterativa[-1]:>10.2f}")  # fila con los dos tiempos
+        except RecursionError:  # si pasa del límite de llamadas, Python lanza este error
+            print(f"{n:>6} {'falla':>10} {iterativa[-1]:>10.2f}")  # escribo "falla" en vez del tiempo
+    guardar_grafica("3_duracion.png", "Duración total recursiva e iterativa",  # gráfica con las dos líneas
+                    [("recursiva", tamanos_rec, recursiva),  # la recursiva solo hasta donde funciona
+                     ("iterativa", tamanos, iterativa)], "microsegundos")  # la iterativa con todos los tamaños
