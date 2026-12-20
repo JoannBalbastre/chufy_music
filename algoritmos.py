@@ -1,4 +1,4 @@
-def ordenar_insercion(v, clave):    #ordena la lista v por inserción, sin crear otra lista
+def ordenar_insercion_array(v, clave):    #ordena la lista v por inserción, sin crear otra lista
     for i in range(1, len(v)):    #empiezo en 1 porque un solo elemento ya está ordenado
         valor = v[i]
         j = i - 1   #comparar con el que tiene a su izquierda
@@ -11,7 +11,7 @@ def busqueda_sequencial(v,id):  #busca una canción por su id mirando de una en 
         for cancion in v:  #recorro todas las canciones del catálogo
         if cancion.id == id:    #si el id coincide, encontrada
             return cancion
-    return None
+        return None
 
 def busqueda_binaria_iter(v, id): #búsqueda binaria iterativa (v tiene que estar ordenado por id)
      inicio = 0
