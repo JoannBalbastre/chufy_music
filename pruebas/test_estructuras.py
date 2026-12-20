@@ -1,6 +1,6 @@
 import unittest
 from types import SimpleNamespace
-from estructuras import ListaDoble, Pila
+from estructuras import ListaDoble, Pila, Cola
 
 
 class TestListaDoble(unittest.TestCase):
@@ -71,6 +71,41 @@ class TestPila(unittest.TestCase):
 
         with self.assertRaises(IndexError):
             pila.cima()
+
+class TestCola(unittest.TestCase):
+
+    def test_cola(self):
+        cola = Cola()
+
+        # Añadir elementos a la cola.
+        cola.encolar("A")
+        cola.encolar("B")
+
+        # Comprobar el tamaño y el primer elemento.
+        self.assertEqual(len(cola), 2)
+        self.assertEqual(cola.frente(), "A")
+
+        # Comprobar que se extraen en orden FIFO.
+        self.assertEqual(cola.desencolar(), "A")
+        self.assertEqual(cola.desencolar(), "B")
+
+        # Comprobar que la cola queda vacía.
+        self.assertTrue(cola.es_vacia())
+        self.assertEqual(len(cola), 0)
+
+        # Comprobar que se puede reutilizar después de vaciarla.
+        cola.encolar("C")
+        self.assertEqual(cola.frente(), "C")
+        self.assertEqual(cola.desencolar(), "C")
+
+        # Comprobar los errores al consultar o extraer de una cola vacía.
+        vacia = Cola()
+
+        with self.assertRaises(IndexError):
+            vacia.desencolar()
+
+        with self.assertRaises(IndexError):
+            vacia.frente()
 
 if __name__ == "__main__":
     unittest.main()
