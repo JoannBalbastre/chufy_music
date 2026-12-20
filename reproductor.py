@@ -110,4 +110,39 @@ class Reproductor:
         else:#se mjestra la siguiente cancion
             self._sonar(self.actual.sig)
 
+    def _anterior(self):
+        if self.actual is None:#si esta vacio no mostramos nada
+            print("Lista vacía")
+        elif self.actual.ant is None:#si es la primera mostramos que no hay anterior y la cancion actual
+            print(f"Inicio de la lista. Canción actual: {self.actual.dato}")
+        else:#se muestra la cancion anterior
+            self._sonar(self.actual.ant)
+
+    def _ir_a(self, id_cancion):
+        if self._cancion_o_error(id_cancion) is None:#si la cancion no esta en el catalogo mostramos error y salimos de la funcion
+            return
+        nodo = self.lista.buscar(id_cancion)#buscamos la cancion en la lista de reproduccion
+        if nodo is None:#si no esta en la lista salimos mostrando unn mensaje
+            print(f"{id_cancion} no está en la lista")
+        else:#si esta en la lista la ponemos
+            self._sonar(nodo)
+
+    def _eliminar(self):
+        if self.actual is None:#si esta vacia salimos
+            print("Lista vacía")
+            return
+        eliminado = self.actual#guardamos la cancion que vamos a eliminar
+        cancion = eliminado.dato#guardamos el dato de la cancion que vamos a eliminar
+        posicion = self.lista.indice(eliminado)#guardamos la posicion de la cancion que vamos a eliminar
+        nueva = eliminado.sig if eliminado.sig is not None else eliminado.ant#guardamos la siguiente cancion si no hay siguiente guardamos la anterior
+
+        self.deshacer.apilar((cancion, posicion))#guardamos la cancion y su posicion en la pila de deshacer para poder recuperarla en caso de querer hacerlo
+        self.lista.eliminar(eliminado)#eliminamos la cancion de la lista de reproduccion
+        print(f"Eliminada: {cancion}")#mostramios quye se ha realizad correctamente
+
+        if nueva is None:#si no hay siguiente ni anterior la lista esta vacia y ponemos actual a None
+            self.actual = None
+            print("Lista vacía")
+        else:#si hay siguiente o anterior ponemos la cancion que hemos guardado como nueva como actual y la ponemos a sonar
+            self._sonar(nueva)
 
