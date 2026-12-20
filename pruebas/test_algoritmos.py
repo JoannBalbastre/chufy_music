@@ -201,6 +201,26 @@ class TestCancion(unittest.TestCase):   # pruebas de la clase Cancion
         self.assertEqual(str(Cancion("C1", "T", "A", 3599)), "C1 T - A (59:59)")
         self.assertEqual(str(Cancion("C1", "T", "A", 3725)), "C1 T - A (1:02:05)")
 
+class TestOrdenacionCatalogo(unittest.TestCase): # pruebas de la ordenación del catálogo
+
+    def test_ordena_por_id(self):     # comprueba que ordena el catálogo por id
+        catalogo = crear_catalogo()         # catálogo desordenado: C07, C01, C05, C03
+        ordenar_insercion_array(catalogo, lambda c: c.id)         # ordeno usando el id de cada canción
+        self.assertEqual([c.id for c in catalogo], ["C01", "C03", "C05", "C07"])         # saco los ids en el orden en que han quedado y compruebo que están ordenados
+
+    def test_vacio_y_un_elemento(self):     # casos borde: lista vacía y lista con un solo elemento
+        vacio = []         # con la lista vacía no tiene que dar error
+        ordenar_insercion_array(vacio, lambda c: c.id)
+        self.assertEqual(vacio, [])
+        uno = [Cancion("C01", "T", "A", 100)]         # con un solo elemento tiene que quedar igual
+        ordenar_insercion_array(uno, lambda c: c.id)
+        self.assertEqual(uno[0].id, "C01")
+
+    def test_ya_ordenado_e_inverso(self):     # mejor caso (ya ordenada) y peor caso (orden inverso)    
+        for numeros in ([1, 2, 3, 4], [4, 3, 2, 1]):         # pruebo con las dos listas, una detrás de otra
+            ordenar_insercion_array(numeros, lambda x: x)             # con números la clave es el propio número
+            self.assertEqual(numeros, [1, 2, 3, 4])             # las dos tienen que acabar igual
+
 
 if __name__ == "__main__":
     unittest.main()
