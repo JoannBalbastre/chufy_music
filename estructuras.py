@@ -55,6 +55,27 @@ class ListaDoble:
         self.n += 1
         return nuevo
 
+    def insertar_en(self, i, dato):
+        if i < 0 or i > self.n:
+            raise IndexError("Índice fuera de rango")
+
+        if i == self.n:
+            return self.insertar_final(dato)
+
+        if i == 0:
+            nuevo = Nodo(dato)
+            nuevo.sig = self.primero
+            self.primero.ant = nuevo
+            self.primero = nuevo
+            self.n += 1
+            return nuevo
+
+        nodo = self.primero
+        for _ in range(i - 1):
+            nodo = nodo.sig
+
+        return self.insertar_despues(nodo, dato)
+
     # --- Victor: recursividad y ordenacion ---
     def duracion_total_rec(self):
         """Suma recursiva de las duraciones de todas las canciones (D1)."""
