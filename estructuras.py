@@ -295,3 +295,36 @@ class ListaDoble:
         return cabeza
     
 # --- Joan: Pila y Cola ---
+
+class Pila:
+    def __init__(self):
+        # El tope apunta al último elemento introducido.
+        self.tope = None
+
+    def es_vacia(self):
+        return self.tope is None
+
+    def apilar(self, dato):
+        # Creamos un nodo nuevo que apunta al antiguo tope.
+        nuevo = Nodo(dato)
+        nuevo.sig = self.tope
+
+        # El nuevo nodo pasa a ser el tope de la pila.
+        self.tope = nuevo
+
+    def desapilar(self):
+        if self.es_vacia():
+            raise IndexError("La pila está vacía")
+
+        # Guardamos el dato y avanzamos el tope al siguiente nodo.
+        dato = self.tope.dato
+        self.tope = self.tope.sig
+
+        return dato
+
+    def cima(self):
+        # Consultamos el último elemento.
+        if self.es_vacia():
+            raise IndexError("La pila está vacía")
+
+        return self.tope.dato
