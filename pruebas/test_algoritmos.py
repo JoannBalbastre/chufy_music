@@ -4,7 +4,8 @@ import sys
 
 from estructuras import ListaDoble
 # --- Alejandro: imports ---
-
+from cancion import Cancion
+from algoritmos import (ordenar_insercion_array, busqueda_sequencial, busqueda_binaria_iter, busqueda_binaria_rec)
 
 # --- Víctor: recursividad y ordenación de la lista ---
 class cancion:
