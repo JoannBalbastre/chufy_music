@@ -90,17 +90,23 @@ class ListaDoble:
         if nodo.ant is not None:
             nodo.ant.sig = nodo.sig
         else:
+            # Si no tiene anterior, estamos eliminando el primero.
             self.primero = nodo.sig
 
+        # Si tiene un nodo siguiente, actualizamos su enlace anterior.
         if nodo.sig is not None:
             nodo.sig.ant = nodo.ant
         else:
+            # Si no tiene siguiente, estamos eliminando el último.
             self.ultimo = nodo.ant
 
         nodo.ant = None
         nodo.sig = None
 
+        # Actualizamos el número de elementos.
         self.n -= 1
+
+        # Devolvemos el dato que contenía el nodo eliminado.
         return nodo.dato
 
     # --- Victor: recursividad y ordenacion ---
