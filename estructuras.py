@@ -65,9 +65,11 @@ class ListaDoble:
         if i < 0 or i > self.n:
             raise IndexError("Índice fuera de rango")
 
+        # Si insertamos al final, aprovechamos el método existente.
         if i == self.n:
             return self.insertar_final(dato)
 
+        # Si insertamos al principio, actualizamos el primer nodo.
         if i == 0:
             nuevo = Nodo(dato)
             nuevo.sig = self.primero
@@ -76,10 +78,12 @@ class ListaDoble:
             self.n += 1
             return nuevo
 
+        # Recorremos la lista hasta encontrar el nodo anterior a la posición donde queremos insertar.
         nodo = self.primero
         for _ in range(i - 1):
             nodo = nodo.sig
 
+        # Reutilizamos insertar_despues para realizar la inserción.
         return self.insertar_despues(nodo, dato)
 
     def eliminar(self, nodo):
