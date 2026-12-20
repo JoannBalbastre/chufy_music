@@ -255,25 +255,3 @@ class Reproductor:
         else:
             metodo(resto)#si todo es correcto llamamos al metodo
             
-
-        if comando == "ORDENAR":#es un metodo diferente a si que debemos hacerlo asi para evitar el error 
-            if (
-                len(argumentos) != 2
-                or argumentos[0] not in ("titulo", "artista", "duracion")
-                or argumentos[1] not in ("INSERCION", "MERGE")
-            ):
-                print("Error: parámetros de ORDENAR no válidos")
-                return
-
-            campo, algoritmo = argumentos#guardamos los parametros en variables
-            clave = lambda cancion: getattr(cancion, campo)#guardamos la clave para ordenar por el campo que nos han pasado
-            if algoritmo == "INSERCION":#si es insecion la insertamos la cancion en la lista
-                self.lista.ordenar_insercion(clave)
-            else:#si es merge la ordenamos con merge
-                self.lista.ordenar_merge(clave)
-            print(f"Lista ordenada por {campo} ({algoritmo})")
-            return
-
-        print(f"Comando desconocido: {comando}")#si el comando no esta mostramos un mensaje de error
-    
-    
