@@ -13,8 +13,6 @@ def busqueda_secuencial(v,id):  #busca una canción por su id mirando de una en 
             return cancion
         return None
 
-# para mantener compatibilidad con los archivos que usan el nombre antiguo.
-busqueda_sequencial = busqueda_secuencial
 
 def busqueda_binaria_iter(v, id): #búsqueda binaria iterativa (v tiene que estar ordenado por id)
     inicio = 0
