@@ -167,4 +167,3 @@ def experimento_insertar():  # experimento 4: insertar en medio en la lista dobl
     guardar_grafica("4_insertar_medio.png", "Insertar en medio",  # gráfica con las dos líneas
                     [("insertar_despues", TAMANOS, enlazada),
                      ("list.insert", TAMANOS, array)], "microsegundos")
-
