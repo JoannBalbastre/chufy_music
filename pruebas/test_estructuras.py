@@ -1,6 +1,8 @@
 import unittest
-from types import SimpleNamespace
 from estructuras import ListaDoble, Pila, Cola
+class Dato:
+    def __init__(self, id):
+        self.id = id
 
 class TestListaDoble(unittest.TestCase):
 
@@ -8,9 +10,9 @@ class TestListaDoble(unittest.TestCase):
         lista = ListaDoble()
 
         # Crear datos con atributo id, necesario para buscar().
-        a_dato = SimpleNamespace(id="A")
-        b_dato = SimpleNamespace(id="B")
-        c_dato = SimpleNamespace(id="C")
+        a_dato = Dato(id="A")
+        b_dato = Dato(id="B")
+        c_dato = Dato(id="C")
 
         # Insertar elementos al principio, en medio y al final.
         a = lista.insertar_en(0, a_dato)
@@ -110,14 +112,14 @@ class TestListaDoble(unittest.TestCase):
         lista = ListaDoble()
 
         # Crear un elemento y añadirlo a la lista.
-        dato = SimpleNamespace(id="A")
+        dato = Dato(id="A")
         nodo = lista.insertar_final(dato)
 
         # Comprobar que buscar un ID inexistente devuelve None.
         self.assertIsNone(lista.buscar("B"))
 
         # Comprobar que un nodo que no pertenece a la lista devuelve -1.
-        nodo_externo = lista.insertar_final(SimpleNamespace(id="C"))
+        nodo_externo = lista.insertar_final(Dato(id="C"))
         lista.eliminar(nodo_externo)
 
         self.assertEqual(lista.indice(nodo_externo), -1)
