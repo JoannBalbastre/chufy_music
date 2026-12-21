@@ -168,3 +168,9 @@ def experimento_insertar():  # experimento 4: insertar en medio en la lista dobl
                     [("insertar_despues", TAMANOS, enlazada),
                      ("list.insert", TAMANOS, array)], "microsegundos")
 
+# Ejecutamos los cuatro experimentos al iniciar el archivo.
+if __name__ == "__main__":
+    experimento_busqueda()
+    experimento_ordenacion()
+    experimento_duracion()
+    experimento_insertar()
