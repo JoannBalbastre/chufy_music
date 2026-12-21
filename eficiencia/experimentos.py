@@ -1,7 +1,6 @@
 import random
 import sys
 import time
-
 import matplotlib.pyplot as plt
 
 sys.path.append(".")  # para poder importar los módulos del proyecto
@@ -167,3 +166,10 @@ def experimento_insertar():  # experimento 4: insertar en medio en la lista dobl
     guardar_grafica("4_insertar_medio.png", "Insertar en medio",  # gráfica con las dos líneas
                     [("insertar_despues", TAMANOS, enlazada),
                      ("list.insert", TAMANOS, array)], "microsegundos")
+
+# Ejecutamos los cuatro experimentos al iniciar el archivo.
+if __name__ == "__main__":
+    experimento_busqueda()
+    experimento_ordenacion()
+    experimento_duracion()
+    experimento_insertar()
