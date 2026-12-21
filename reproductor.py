@@ -1,3 +1,4 @@
+from algoritmos import busqueda_binaria_iter
 from estructuras import Cola, ListaDoble, Pila
 
 
@@ -9,23 +10,9 @@ class Reproductor:
         self.historial = Pila()
         self.deshacer = Pila()
         self.peticiones = Cola()
-#busqueda en el catalogo para encontrar la cancion  he decidido usar el metodo de ir dicvidiendo por la mitad para no tener que recorrrer toda la lista asi es mas eficiente
-#se hace calculando el medio y comprobando el id si es menor que el id de la cancion significa que va a estar a la derecha de la mitad dando asi una busqueda mas eficiente
+#busqueda dentro del catalogo llamando a la funcion de algoritmo.py
     def _buscar_catalogo(self, id_cancion):
-        inicio = 0
-        fin = len(self.catalogo) - 1
-        while inicio <= fin:
-            medio = (inicio + fin) // 2
-            cancion = self.catalogo[medio]
-            if cancion.id == id_cancion:
-                return cancion
-            if cancion.id < id_cancion:
-                inicio = medio + 1
-            else:
-                fin = medio - 1
-        return None
-    CAMPOS = ("titulo", "artista", "duracion")
-    ALGORITMOS = ("INSERCION", "MERGE")
+        return busqueda_binaria_iter(self.catalogo, id_cancion)
 #tabla con todos los comandos disponibles escrito de esta forma para que se pueda ver que es cada funcion y que es lo que espera como parametro
 #ademas asi se puede ver como hay que escribir el comando para que funcione correctamente y no haya errores
     def _tabla_comandos(self):
