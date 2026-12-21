@@ -93,7 +93,7 @@ class Reproductor:
         if self.actual is None:#si esta vacio no mostramos nada 
             print("Lista vacía")
         elif self.actual.sig is None:#si es la ultima mostramos que no hay siguiente y la cancion actual
-            print(f"Fin de la lista. Canción actual: {self.actual.dato}")
+            print(f"Fin de la lista. Sigue sonando: {self.actual.dato}")
         else:#se mjestra la siguiente cancion
             self._sonar(self.actual.sig)
 
@@ -101,7 +101,7 @@ class Reproductor:
         if self.actual is None:#si esta vacio no mostramos nada
             print("Lista vacía")
         elif self.actual.ant is None:#si es la primera mostramos que no hay anterior y la cancion actual
-            print(f"Inicio de la lista. Canción actual: {self.actual.dato}")
+            print(f"Inicio de la lista. Sigue sonando: {self.actual.dato}")
         else:#se muestra la cancion anterior
             self._sonar(self.actual.ant)
 
@@ -158,7 +158,7 @@ class Reproductor:
         partes = resto.split()#dividimos el resto
         if (len(partes) != 2 or partes[0] not in self.CAMPOS#mostrasmos eroro si se han insertado mal los parametros 
                 or partes[1] not in self.ALGORITMOS):
-            print("Error parámetros de ORDENAR equivocados")#mostramos el mensaje de eeror
+            print("Error: parámetros de ORDENAR no válidos")#mostramos el mensaje de eeror
             return
         campo, algoritmo = partes#guardamos los parametros en variables
         clave = lambda cancion: getattr(cancion, campo)
