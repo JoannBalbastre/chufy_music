@@ -1,7 +1,6 @@
 import random
 import sys
 import time
-
 import matplotlib.pyplot as plt
 
 sys.path.append(".")  # para poder importar los módulos del proyecto
