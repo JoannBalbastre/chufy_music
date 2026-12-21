@@ -13,6 +13,8 @@ class Reproductor:
 #busqueda dentro del catalogo llamando a la funcion de algoritmo.py
     def _buscar_catalogo(self, id_cancion):
         return busqueda_binaria_iter(self.catalogo, id_cancion)
+    CAMPOS = ("titulo", "artista", "duracion")
+    ALGORITMOS = ("INSERCION", "MERGE")
 #tabla con todos los comandos disponibles escrito de esta forma para que se pueda ver que es cada funcion y que es lo que espera como parametro
 #ademas asi se puede ver como hay que escribir el comando para que funcione correctamente y no haya errores
     def _tabla_comandos(self):
@@ -176,10 +178,10 @@ class Reproductor:
         try:#intentamos convertir el resto a un entero para saber cuantas canciones mostrar del historial
             cantidad = int(resto)
         except ValueError:#si hay error mostramos un mensaje de error
-            print("argumento no válido")
+            print("Error: argumento no válido")
             return
         if cantidad < 0:#si es negativo mostramos un mensaje de error
-            print("argumento no válido")
+            print("Error: argumento no válido")
             return
         temporal = Pila()#guardamos temporamente en una pila
         ids = []#guardamos los ids de las canciones que vamos a mostrar
