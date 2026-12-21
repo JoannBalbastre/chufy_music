@@ -1,8 +1,6 @@
 import random
 import sys
 import time
-import os
-
 import matplotlib.pyplot as plt
 
 sys.path.append(".")  # para poder importar los módulos del proyecto
@@ -39,8 +37,6 @@ def guardar_grafica(fichero, titulo, curvas, unidad): # dibuja una gráfica con 
     plt.ylabel(f"tiempo ({unidad})")     # nombre del eje y, con la unidad (milisegundos o microsegundos)
     plt.legend()     # cuadro que dice qué color es cada línea (usa los label)
     plt.grid()     # cuadrícula de fondo para leer mejor los valores
-    if not os.path.exists("eficiencia/graficas"):     # si no existe la carpeta de gráficas
-        os.makedirs("eficiencia/graficas")     # la creo
     plt.savefig("eficiencia/graficas/" + fichero)     # guardo la imagen en la carpeta de gráficas
     plt.close()     # cierro la gráfica para que no se mezcle con la siguiente
 
