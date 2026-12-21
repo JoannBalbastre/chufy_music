@@ -140,6 +140,8 @@ class Reproductor:
             print("Nada que deshacer")
             return
         cancion, posicion = self.deshacer.desapilar()#sacamos la ultima cancion eliminada y su posicion
+        # Si la lista se ha quedado corta, restauramos la canción al final.
+        posicion = min(posicion, len(self.lista))
         nodo = self.lista.insertar_en(posicion, cancion)#insertamos la cancion en su posicion original
         if self.actual is None:#si no hay ninguna cancion sonando la ponemos como actual
             self.actual = nodo
